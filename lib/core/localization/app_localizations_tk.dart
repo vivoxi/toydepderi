@@ -1865,4 +1865,59 @@ class AppLocalizationsTk extends AppLocalizations {
   String toyLoadError(String error) {
     return 'Ýalňyşlyk: $error';
   }
+
+  @override
+  String get batchTitleReceived => 'Alnan sowgatlar';
+
+  @override
+  String get batchTitleGiven => 'Berlen sowgatlar';
+
+  @override
+  String get batchDirReceived => 'Alnan';
+
+  @override
+  String get batchDirGiven => 'Berlen';
+
+  @override
+  String get batchEvent => 'Çäre';
+
+  @override
+  String get batchOccasion => 'Sebäp (kimiň toýy…)';
+
+  @override
+  String get batchDate => 'Sene';
+
+  @override
+  String get batchPerson => 'Şahs';
+
+  @override
+  String get batchCash => 'Pul';
+
+  @override
+  String get batchItems => 'Zatlar';
+
+  @override
+  String get batchAddCustomItem => '+ başga';
+
+  @override
+  String get batchNewPerson => 'täze şahs dörediler';
+
+  @override
+  String batchDuplicateWarn(String name) {
+    return 'Meňzeş şahs bar: $name';
+  }
+
+  @override
+  String get batchSave => 'Ýatda sakla';
+
+  @override
+  String get batchSessionEmpty => 'Entek goşulmady';
+
+  @override
+  String get batchUndo => 'Poz';
+
+  @override
+  String batchTally(int count) {
+    return '$count sowgat';
+  }
 }

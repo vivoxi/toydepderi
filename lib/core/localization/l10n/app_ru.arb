@@ -773,5 +773,22 @@
   "toyDeleteEventTitle": "Удалить мероприятие",
   "toyDeleteEventBody": "В мероприятии «{name}» {count} гостей. Удалить его?",
   "toyDeleteConfirm": "Удалить",
-  "toyLoadError": "Ошибка: {error}"
+  "toyLoadError": "Ошибка: {error}",
+  "batchTitleReceived": "Полученные подарки",
+  "batchTitleGiven": "Подаренные подарки",
+  "batchDirReceived": "Получено",
+  "batchDirGiven": "Подарено",
+  "batchEvent": "Событие",
+  "batchOccasion": "Повод (чья свадьба…)",
+  "batchDate": "Дата",
+  "batchPerson": "Человек",
+  "batchCash": "Деньги",
+  "batchItems": "Вещи",
+  "batchAddCustomItem": "+ другое",
+  "batchNewPerson": "будет создан новый человек",
+  "batchDuplicateWarn": "Похожий человек: {name}",
+  "batchSave": "Сохранить",
+  "batchSessionEmpty": "Пока ничего не добавлено",
+  "batchUndo": "Удалить",
+  "batchTally": "{count} подарков"
 }

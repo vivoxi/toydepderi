@@ -797,5 +797,36 @@
         "type": "String"
       }
     }
+  },
+  "batchTitleReceived": "Alnan sowgatlar",
+  "batchTitleGiven": "Berlen sowgatlar",
+  "batchDirReceived": "Alnan",
+  "batchDirGiven": "Berlen",
+  "batchEvent": "Çäre",
+  "batchOccasion": "Sebäp (kimiň toýy…)",
+  "batchDate": "Sene",
+  "batchPerson": "Şahs",
+  "batchCash": "Pul",
+  "batchItems": "Zatlar",
+  "batchAddCustomItem": "+ başga",
+  "batchNewPerson": "täze şahs dörediler",
+  "batchDuplicateWarn": "Meňzeş şahs bar: {name}",
+  "@batchDuplicateWarn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "batchSave": "Ýatda sakla",
+  "batchSessionEmpty": "Entek goşulmady",
+  "batchUndo": "Poz",
+  "batchTally": "{count} sowgat",
+  "@batchTally": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

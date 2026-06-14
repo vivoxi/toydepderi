@@ -1872,4 +1872,59 @@ class AppLocalizationsRu extends AppLocalizations {
   String toyLoadError(String error) {
     return 'Ошибка: $error';
   }
+
+  @override
+  String get batchTitleReceived => 'Полученные подарки';
+
+  @override
+  String get batchTitleGiven => 'Подаренные подарки';
+
+  @override
+  String get batchDirReceived => 'Получено';
+
+  @override
+  String get batchDirGiven => 'Подарено';
+
+  @override
+  String get batchEvent => 'Событие';
+
+  @override
+  String get batchOccasion => 'Повод (чья свадьба…)';
+
+  @override
+  String get batchDate => 'Дата';
+
+  @override
+  String get batchPerson => 'Человек';
+
+  @override
+  String get batchCash => 'Деньги';
+
+  @override
+  String get batchItems => 'Вещи';
+
+  @override
+  String get batchAddCustomItem => '+ другое';
+
+  @override
+  String get batchNewPerson => 'будет создан новый человек';
+
+  @override
+  String batchDuplicateWarn(String name) {
+    return 'Похожий человек: $name';
+  }
+
+  @override
+  String get batchSave => 'Сохранить';
+
+  @override
+  String get batchSessionEmpty => 'Пока ничего не добавлено';
+
+  @override
+  String get batchUndo => 'Удалить';
+
+  @override
+  String batchTally(int count) {
+    return '$count подарков';
+  }
 }

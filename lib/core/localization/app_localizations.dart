@@ -3619,6 +3619,108 @@ abstract class AppLocalizations {
   /// In tk, this message translates to:
   /// **'Ýalňyşlyk: {error}'**
   String toyLoadError(String error);
+
+  /// No description provided for @batchTitleReceived.
+  ///
+  /// In tk, this message translates to:
+  /// **'Alnan sowgatlar'**
+  String get batchTitleReceived;
+
+  /// No description provided for @batchTitleGiven.
+  ///
+  /// In tk, this message translates to:
+  /// **'Berlen sowgatlar'**
+  String get batchTitleGiven;
+
+  /// No description provided for @batchDirReceived.
+  ///
+  /// In tk, this message translates to:
+  /// **'Alnan'**
+  String get batchDirReceived;
+
+  /// No description provided for @batchDirGiven.
+  ///
+  /// In tk, this message translates to:
+  /// **'Berlen'**
+  String get batchDirGiven;
+
+  /// No description provided for @batchEvent.
+  ///
+  /// In tk, this message translates to:
+  /// **'Çäre'**
+  String get batchEvent;
+
+  /// No description provided for @batchOccasion.
+  ///
+  /// In tk, this message translates to:
+  /// **'Sebäp (kimiň toýy…)'**
+  String get batchOccasion;
+
+  /// No description provided for @batchDate.
+  ///
+  /// In tk, this message translates to:
+  /// **'Sene'**
+  String get batchDate;
+
+  /// No description provided for @batchPerson.
+  ///
+  /// In tk, this message translates to:
+  /// **'Şahs'**
+  String get batchPerson;
+
+  /// No description provided for @batchCash.
+  ///
+  /// In tk, this message translates to:
+  /// **'Pul'**
+  String get batchCash;
+
+  /// No description provided for @batchItems.
+  ///
+  /// In tk, this message translates to:
+  /// **'Zatlar'**
+  String get batchItems;
+
+  /// No description provided for @batchAddCustomItem.
+  ///
+  /// In tk, this message translates to:
+  /// **'+ başga'**
+  String get batchAddCustomItem;
+
+  /// No description provided for @batchNewPerson.
+  ///
+  /// In tk, this message translates to:
+  /// **'täze şahs dörediler'**
+  String get batchNewPerson;
+
+  /// No description provided for @batchDuplicateWarn.
+  ///
+  /// In tk, this message translates to:
+  /// **'Meňzeş şahs bar: {name}'**
+  String batchDuplicateWarn(String name);
+
+  /// No description provided for @batchSave.
+  ///
+  /// In tk, this message translates to:
+  /// **'Ýatda sakla'**
+  String get batchSave;
+
+  /// No description provided for @batchSessionEmpty.
+  ///
+  /// In tk, this message translates to:
+  /// **'Entek goşulmady'**
+  String get batchSessionEmpty;
+
+  /// No description provided for @batchUndo.
+  ///
+  /// In tk, this message translates to:
+  /// **'Poz'**
+  String get batchUndo;
+
+  /// No description provided for @batchTally.
+  ///
+  /// In tk, this message translates to:
+  /// **'{count} sowgat'**
+  String batchTally(int count);
 }
 
 class _AppLocalizationsDelegate
