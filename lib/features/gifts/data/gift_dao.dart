@@ -124,4 +124,24 @@ class GiftDao {
       ),
     );
   }
+
+  /// Distinct gift item types the user has entered before — feeds the "recently
+  /// used" chip tier in batch entry. Ordered newest-first by `createdAt`, which
+  /// is second-resolution, so recency is best-effort across sessions and
+  /// arbitrary within a single second. Dart-side distinct keeps it DB-agnostic.
+  Future<List<String>> recentItemTypes({int limit = 12}) async {
+    final rows = await (_db.select(_db.giftItems)
+          ..orderBy([
+            (i) =>
+                OrderingTerm(expression: i.createdAt, mode: OrderingMode.desc),
+          ]))
+        .get();
+    final seen = <String>{};
+    final out = <String>[];
+    for (final r in rows) {
+      if (seen.add(r.itemType)) out.add(r.itemType);
+      if (out.length >= limit) break;
+    }
+    return out;
+  }
 }

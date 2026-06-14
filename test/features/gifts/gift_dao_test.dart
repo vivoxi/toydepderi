@@ -84,4 +84,49 @@ void main() {
     expect((await gifts.watchRecentGifts('received').first), isEmpty);
     expect((await gifts.watchPersonGifts(personId).first), isEmpty);
   });
+
+  test('recentItemTypes returns the distinct set of prior item types',
+      () async {
+    final personId =
+        await guests.addPerson(householdId: 'hh-default', fullName: 'Hojam aga');
+
+    expect(await gifts.recentItemTypes(), isEmpty);
+
+    await gifts.addGift(
+      personId: personId,
+      direction: 'received',
+      date: DateTime(2026, 10, 18),
+      items: const [(type: 'serwiz', qty: 1), (type: 'haly', qty: 1)],
+    );
+    await gifts.addGift(
+      personId: personId,
+      direction: 'received',
+      date: DateTime(2026, 10, 19),
+      items: const [(type: 'çäýnek', qty: 1), (type: 'serwiz', qty: 1)],
+    );
+
+    // Distinct (serwiz appears twice → once), all prior types present. Recency
+    // ordering across sessions is best-effort (createdAt is second-resolution),
+    // so order is not asserted here.
+    final types = await gifts.recentItemTypes();
+    expect(types.length, 3);
+    expect(types.toSet(), {'çäýnek', 'serwiz', 'haly'});
+  });
+
+  test('recentItemTypes honours the limit', () async {
+    final personId =
+        await guests.addPerson(householdId: 'hh-default', fullName: 'Limit aga');
+    await gifts.addGift(
+      personId: personId,
+      direction: 'received',
+      date: DateTime(2026, 10, 18),
+      items: const [
+        (type: 'a', qty: 1),
+        (type: 'b', qty: 1),
+        (type: 'c', qty: 1),
+      ],
+    );
+
+    expect((await gifts.recentItemTypes(limit: 2)).length, 2);
+  });
 }
