@@ -113,4 +113,15 @@ class GiftDao {
     }
     return id;
   }
+
+  /// Soft-deletes a gift (drops it from every ledger query). Used by batch
+  /// entry's undo and any future delete affordance.
+  Future<void> softDeleteGift(String id) async {
+    await (_db.update(_db.gifts)..where((g) => g.id.equals(id))).write(
+      GiftsCompanion(
+        isDeleted: const Value(true),
+        updatedAt: Value(DateTime.now()),
+      ),
+    );
+  }
 }

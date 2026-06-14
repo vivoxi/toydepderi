@@ -66,4 +66,22 @@ void main() {
     expect(formatMoney(1234500, 'TMT'), '12,345 manat');
     expect(formatMoney(100050, 'USD'), '1,000.5 USD');
   });
+
+  test('softDeleteGift removes the gift from the ledger', () async {
+    final personId =
+        await guests.addPerson(householdId: 'hh-default', fullName: 'Nury aga');
+    final giftId = await gifts.addGift(
+      personId: personId,
+      direction: 'received',
+      cashAmount: 100000,
+      date: DateTime(2026, 10, 18),
+    );
+
+    expect((await gifts.watchRecentGifts('received').first).length, 1);
+
+    await gifts.softDeleteGift(giftId);
+
+    expect((await gifts.watchRecentGifts('received').first), isEmpty);
+    expect((await gifts.watchPersonGifts(personId).first), isEmpty);
+  });
 }
