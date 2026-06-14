@@ -80,7 +80,15 @@ A compact row pinned directly under the header:
     **duplicate warning** that offers the existing match to pick instead.
   - There is **no** separate "new person" mode and **no** modal confirmation.
 - **Cash** amount + (currency comes from the sticky header).
-- **Item chips** — multi-select presets: `haly · altyn · lybas · janly`.
+- **Item chips** — multi-select. Three tiers, all writing to the free-text
+  `gift_items.itemType`:
+  1. **Fixed presets:** `haly · altyn · lybas · janly` (always shown).
+  2. **Recently-used chips:** distinct `itemType` values the user has entered
+     before (beyond the presets), surfaced as extra tappable chips so custom
+     types become one-tap on repeat. Derived from existing `gift_items` — no new
+     storage.
+  3. **"+ başga"** — a small free-text input to add a one-off custom item type
+     for this gift. Once used it naturally reappears via the recently-used tier.
 - **Ýatda sakla** button (also submittable from the keyboard).
 
 **On save:**
@@ -127,7 +135,12 @@ A save is rejected (inline message, no crash) if the şahs field is empty.
    (currently `GiftDao` only has `addGift` + the two watch queries). Sets
    `isDeleted = true` and bumps `updatedAt`. TDD'd in `gift_dao_test`.
 
-4. **`BatchGiftScreen`** — UI wiring only; sticky header, add-row, session list.
+4. **`GiftDao.recentItemTypes({int limit})`** — new query returning distinct
+   `itemType` values from existing `gift_items` (most-recent first), used to
+   build the recently-used chip tier. Excludes the fixed presets at the UI layer
+   (or the query, whichever is cleaner). TDD'd.
+
+5. **`BatchGiftScreen`** — UI wiring only; sticky header, add-row, session list.
    No business logic beyond presentation.
 
 ## Data model
@@ -143,6 +156,8 @@ existing signature already covers everything the batch flow writes.
   likely-duplicate hit/miss, empty input.
 - **`GiftDao.softDeleteGift`** — DAO test: a soft-deleted gift drops out of
   `watchRecentGifts` / `watchPersonGifts`.
+- **`GiftDao.recentItemTypes`** — DAO test: returns distinct custom types,
+  most-recent first; empty when no items.
 - **`BatchGiftController`** — provider tests against in-memory DB: commit creates
   a gift with the sticky context applied; commit with a new name auto-creates the
   person; undo soft-deletes and updates the tally; per-currency tally is correct.
@@ -153,6 +168,9 @@ existing signature already covers everything the batch flow writes.
 
 - Per-row overrides of note / occasion / date (sticky-only for v1).
 - Full inline editing of a committed gift.
+- A fully editable / persisted personal preset chip list with rename/remove
+  management (option "C" — a Settings-level follow-up). v1 grows the chip set
+  organically via recently-used types instead.
 - Cross-currency tally conversion.
 - Importing a list of names to pre-seed rows (the Myhmanlar bulk-add already
   exists if the user wants people in the roster first).
