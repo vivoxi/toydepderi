@@ -8,11 +8,11 @@ import 'package:toy_depderi/core/theme/app_colors.dart';
 import 'package:toy_depderi/features/auth/presentation/pin_provider.dart';
 import 'package:toy_depderi/features/auth/presentation/pin_screen.dart';
 import 'package:toy_depderi/features/guide/presentation/guide_screen.dart';
-import 'package:toy_depderi/features/home/presentation/home_screen.dart';
 import 'package:toy_depderi/features/license/presentation/license_screen.dart';
 import 'package:toy_depderi/features/onboarding/presentation/onboarding_provider.dart';
 import 'package:toy_depderi/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:toy_depderi/features/settings/presentation/settings_screen.dart';
+import 'package:toy_depderi/features/toy/presentation/toy_screen.dart';
 import 'package:toy_depderi/features/splash/presentation/splash_screen.dart';
 
 class _RouterRefreshNotifier extends ChangeNotifier {
@@ -201,7 +201,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ShellRoute(
         builder: (context, state, child) => _MainShell(child: child),
         routes: [
-          GoRoute(path: '/app/home', builder: (_, __) => const HomeScreen()),
+          GoRoute(path: '/app/home', builder: (_, __) => const ToyScreen()),
           GoRoute(
               path: '/app/settings',
               builder: (_, __) => const SettingsScreen()),
