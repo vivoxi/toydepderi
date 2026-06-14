@@ -62,19 +62,30 @@ Limiting the guest list makes a prestige cultural app feel like it misunderstand
 
 **The most important decision: `Person` is not the same as `Guest`.** A person persists across many years and events. A guest record is one person's participation in one event. Get this wrong and the multi-decade ledger is impossible regardless of UI.
 
-Core tables:
-- `household`
-- `person`
-- `event`
-- `guest_invitation`
-- `gift_received`
-- `gift_given`
-- `gift_item` — line items under a gift (carpet, livestock, gold, fabric…), so one gift can hold cash + several items
-- `expense`
-- `task`
-- `backup_metadata`
+**Terminology (TK, decided 2026-06-14):** the user-facing word for a generic toý event is **«Dabara»** (section header «Dabaralar», add button «+ Dabara goş»). Internal table/code name stays `event`. Each actual event keeps its **natural name** (Gudaçylyk, Nika, Gelin toýy, Oglan öýi toýy…), shipped as an **editable template** — users rename, reorder, delete, and add their own. Dabara was chosen for warmth over the more precise but clinical «Çäre»/«Waka»; the natural per-event names carry the accuracy.
+
+Core tables (finalized 2026-06-14):
+- `toy` — the wedding instance; groups events/budget/tasks. v1 seeds one active toý; makes the future multi-toý archive a non-migration.
+- `household` — the family using the app (one row v1)
+- `person` — persists across years; the address book + ledger subject
+- `event` — user-facing «Dabara»; one stage of the toý sequence (date, venue, side, guest list, costs)
+- `guest_invitation` — one person's participation in one event; `partySize` (per event) drives live headcount
+- `gift` — **one table, `direction` = received/given** (not split). Received → our `eventId`; given → free-text `occasion` (someone else's toý). Holds optional cash + currency.
+- `gift_item` — line items under a `gift` (haly, janly, altyn, lybas…); one gift = cash + several items
+- `budget_category` — neutral presets + custom; holds `plannedAmount`
+- `expense` — actual spend against a `budget_category` (and optional `eventId`)
+- `loan` — toý-financing borrowing (lender `person`, amount, currency, date, optional due date, direction); under Býujet, **separate from gifts**
+- `loan_payment` — repayments against a `loan`; running balance = amount − Σ payments
+- `task` — keyed to the sequence (optional `eventId`), assignee label, done flag
+
+Money = integer minor units (×100). Currency per amount is **TMT or USD, no conversion** (diaspora/gold tagging without a rate engine). Last-backup info folds into `app_settings` (no separate `backup_metadata` table). Schema starts at version 1 (fresh app).
 
 **Second key decision: a gift is a header + line items, not a single amount.** `gift_received` / `gift_given` hold the person, event, and an optional cash amount; `gift_item` holds the named non-cash components (type, quantity, optional note). *"Myrat kaka: 5000 manat, haly, 1 janly"* = one gift row (5000) + two item rows (1 carpet, 1 livestock). This also means reciprocity is **fuzzy by nature** — mixed cash+item gifts have no clean monetary equivalent — so the killer screen *shows the full history* and never pretends to compute an exact "you owe" figure.
+
+**Toý-financing loans (karz/bergi) — IN v1, scoped + separate from gifts (decided 2026-06-14).** Families borrow from relatives/friends to fund the toý, so v1 tracks that: money borrowed to pay for *this* toý + repayments against it. Hard constraints:
+- **Never in the gift ledger.** A loan is an explicit debt with expected repayment and a running balance; a gift is fuzzy social reciprocity that must *never* be computed as "owed." Folding loans into Sowgatlar would poison the reciprocity view. Loans live under **Býujet** (financing), as their own concept.
+- **Scoped to toý-financing, not a general karz ledger.** Year-round personal lending (funerals, building, medical) is broader than weddings and closer to hasap's domain — that stays a future portfolio candidate ("Karz depderi"), not v1.
+- **Reuse, don't reinvent:** hasap's tested receivable/payable + repayment logic is in git history (`ebe76b0`); lift the *patterns*, but with a simpler schema — new `loan` + `loan_payment` tables hanging off `person`. Running balance = loan amount − Σ payments.
 
 **Schema confirmation (replaces interviews):** before locking these, glance at **one or two real gift notebooks** (own family / a relative) — 20 minutes, not research — to confirm the exact columns (cash, the common item types families actually write, relation, event) and the same-name disambiguation convention. This is *data shape*, the one thing expensive to migrate after families accumulate a year of records.
 
@@ -111,15 +122,17 @@ This is the one screen where vibe-coding speed is a *trap* — code that compile
 
 The information architecture is decided up front because navigation structure is the one thing that's expensive to rework after the app is built; the visual skin (festive brand, card art) is deferred because it's a cheap theme-token swap on the inherited design system.
 
-**Five flat bottom tabs:**
+**Five flat bottom tabs** — order left→right, with the retention core **centered**: Toý · Myhmanlar · **Sowgatlar** · Býujet · Köpräk.
 
 | Tab | TK label | Holds | Note |
 |---|---|---|---|
 | Home | **Toý** | Event sequence (the spine) + dashboard; the loud headcount-per-event number | planning home base |
 | Guests | **Myhmanlar** | The guest×event matrix | make-or-break #1 |
+| Gifts | **Sowgatlar** | Batch gift entry (make-or-break #2) + reciprocity search | **center tab** — retention core; household-wide under the hood |
 | Budget | **Býujet** | Planned vs actual per-event/whole-toý; vendor deposits & payments | |
-| Gifts | **Sowgatlar** | Batch gift entry (make-or-break #2) + reciprocity search | retention core; household-wide under the hood |
 | More | **Köpräk** | Tasks, invitation cards, backup, settings, license, people/contacts | low-frequency drawer |
+
+Sowgatlar sits in the center slot deliberately: it is the one tab opened for the app's whole multi-decade life (the planning tabs go quiet after the wedding), so it gets the most reachable position.
 
 **Two scopes, one bar.** Most tabs (Toý, Myhmanlar, Býujet) are scoped to one toý; the ledger (Sowgatlar) and the underlying people list are household-wide and outlive any single toý. v1 assumes a single active toý, so a flat bar is correct and simplest for older users / cheap phones. The multi-toý archive (a paid feature) does **not** require an IA rebuild: when it ships, the toý-scoped tabs gain a toý-switcher control at the top — the tab structure stays put.
 
