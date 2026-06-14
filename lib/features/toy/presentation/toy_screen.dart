@@ -95,10 +95,28 @@ class ToyScreen extends ConsumerWidget {
                         style: TextStyle(color: AppColors.text3)),
                   );
                 }
-                return Column(
-                  children: [
-                    for (final e in events) _EventTile(item: e),
-                  ],
+                return ReorderableListView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  buildDefaultDragHandles: false,
+                  itemCount: events.length,
+                  onReorder: (oldIndex, newIndex) {
+                    if (newIndex > oldIndex) newIndex -= 1;
+                    final ids = events.map((e) => e.event.id).toList();
+                    final moved = ids.removeAt(oldIndex);
+                    ids.insert(newIndex, moved);
+                    ref.read(toyDaoProvider).reorderEvents(ids);
+                  },
+                  itemBuilder: (context, index) {
+                    final e = events[index];
+                    return _EventTile(
+                      key: ValueKey(e.event.id),
+                      item: e,
+                      index: index,
+                      onTap: () => _renameDialog(context, ref, e.event),
+                      onDelete: () => _deleteEvent(context, ref, e),
+                    );
+                  },
                 );
               },
             ),
@@ -142,7 +160,16 @@ class _StatCard extends StatelessWidget {
 
 class _EventTile extends StatelessWidget {
   final EventWithHeadcount item;
-  const _EventTile({required this.item});
+  final int index;
+  final VoidCallback onTap;
+  final VoidCallback onDelete;
+  const _EventTile({
+    super.key,
+    required this.item,
+    required this.index,
+    required this.onTap,
+    required this.onDelete,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -153,43 +180,74 @@ class _EventTile extends StatelessWidget {
     ];
     final subtitle = parts.join(' · ');
 
-    return Container(
-      margin: const EdgeInsets.only(bottom: 6),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.divider, width: 1),
+    return Dismissible(
+      key: ValueKey('dismiss-${e.id}'),
+      direction: DismissDirection.endToStart,
+      confirmDismiss: (_) async {
+        // Deletion (soft-archive) is handled by onDelete; the stream removes
+        // the row, so we always return false to avoid Dismissible removing a
+        // widget that is still in the tree.
+        onDelete();
+        return false;
+      },
+      background: Container(
+        alignment: Alignment.centerRight,
+        margin: const EdgeInsets.only(bottom: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        decoration: BoxDecoration(
+          color: AppColors.negative,
+          borderRadius: BorderRadius.circular(14),
+        ),
+        child: const Icon(Icons.delete_outline_rounded, color: Colors.white),
       ),
-      child: Row(
-        children: [
-          const Icon(Icons.circle_outlined,
-              size: 18, color: AppColors.text3),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(e.name,
-                    style: const TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.text)),
-                if (subtitle.isNotEmpty) ...[
-                  const SizedBox(height: 2),
-                  Text(subtitle,
-                      style:
-                          const TextStyle(fontSize: 12, color: AppColors.text3)),
-                ],
-              ],
-            ),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(14),
+        child: Container(
+          margin: const EdgeInsets.only(bottom: 6),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          decoration: BoxDecoration(
+            color: AppColors.surface,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: AppColors.divider, width: 1),
           ),
-          Text('${item.headcount}',
-              style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.text2)),
-        ],
+          child: Row(
+            children: [
+              const Icon(Icons.circle_outlined,
+                  size: 18, color: AppColors.text3),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(e.name,
+                        style: const TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.text)),
+                    if (subtitle.isNotEmpty) ...[
+                      const SizedBox(height: 2),
+                      Text(subtitle,
+                          style: const TextStyle(
+                              fontSize: 12, color: AppColors.text3)),
+                    ],
+                  ],
+                ),
+              ),
+              Text('${item.headcount}',
+                  style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.text2)),
+              const SizedBox(width: 8),
+              ReorderableDragStartListener(
+                index: index,
+                child: const Icon(Icons.drag_handle_rounded,
+                    size: 20, color: AppColors.text3),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -258,4 +316,52 @@ class _AddEventSheetState extends ConsumerState<_AddEventSheet> {
       ),
     );
   }
+}
+
+Future<void> _renameDialog(
+    BuildContext context, WidgetRef ref, EventRow e) async {
+  final controller = TextEditingController(text: e.name);
+  await showDialog<void>(
+    context: context,
+    builder: (dctx) => AppDialog(
+      title: 'Dabarany üýtget',
+      content: TextField(
+        controller: controller,
+        autofocus: true,
+        textCapitalization: TextCapitalization.sentences,
+        decoration: const InputDecoration(hintText: 'Dabaranyň ady'),
+      ),
+      actions: [
+        DialogSecondaryButton(
+          label: 'Goýbolsun',
+          onPressed: () => Navigator.of(dctx).pop(),
+        ),
+        DialogPrimaryButton(
+          label: 'Sakla',
+          onPressed: () {
+            final name = controller.text.trim();
+            if (name.isNotEmpty) ref.read(toyDaoProvider).renameEvent(e.id, name);
+            Navigator.of(dctx).pop();
+          },
+        ),
+      ],
+    ),
+  );
+}
+
+Future<void> _deleteEvent(
+    BuildContext context, WidgetRef ref, EventWithHeadcount e) async {
+  if (e.headcount > 0) {
+    final ok = await ConfirmationDialog.show(
+      context,
+      title: 'Dabarany aýyrmak',
+      body:
+          '«${e.event.name}» dabarasynda ${e.headcount} myhman bar. Ony aýyrmaly?',
+      confirmLabel: 'Aýyr',
+      cancelLabel: 'Goýbolsun',
+      destructive: true,
+    );
+    if (!ok) return;
+  }
+  await ref.read(toyDaoProvider).deleteEvent(e.event.id);
 }
