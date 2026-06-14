@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:toy_depderi/core/database/app_database.dart';
 import 'package:toy_depderi/core/theme/app_colors.dart';
 import 'package:toy_depderi/core/theme/app_text_styles.dart';
+import 'package:toy_depderi/core/widgets/confirmation_dialog.dart';
 import 'package:toy_depderi/features/toy/data/toy_dao.dart';
 import 'package:toy_depderi/features/toy/presentation/toy_providers.dart';
 
@@ -50,17 +51,27 @@ class ToyScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 20),
 
-            const Row(
+            Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('Dabaralar', style: AppTextStyles.bodyStrong),
-                Row(
-                  children: [
-                    Icon(Icons.add_rounded, size: 16, color: AppColors.text3),
-                    SizedBox(width: 4),
-                    Text('Dabara goş',
-                        style: TextStyle(fontSize: 13, color: AppColors.text3)),
-                  ],
+                const Text('Dabaralar', style: AppTextStyles.bodyStrong),
+                InkWell(
+                  onTap: toy == null
+                      ? null
+                      : () => _openAddSheet(context, ref, toy.id),
+                  borderRadius: BorderRadius.circular(8),
+                  child: const Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+                    child: Row(
+                      children: [
+                        Icon(Icons.add_rounded, size: 16, color: AppColors.primary),
+                        SizedBox(width: 4),
+                        Text('Dabara goş',
+                            style:
+                                TextStyle(fontSize: 13, color: AppColors.primary)),
+                      ],
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -178,6 +189,71 @@ class _EventTile extends StatelessWidget {
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
                   color: AppColors.text2)),
+        ],
+      ),
+    );
+  }
+}
+
+void _openAddSheet(BuildContext context, WidgetRef ref, String toyId) {
+  showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: AppColors.surface,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+    ),
+    builder: (_) => _AddEventSheet(toyId: toyId),
+  );
+}
+
+class _AddEventSheet extends ConsumerStatefulWidget {
+  final String toyId;
+  const _AddEventSheet({required this.toyId});
+
+  @override
+  ConsumerState<_AddEventSheet> createState() => _AddEventSheetState();
+}
+
+class _AddEventSheetState extends ConsumerState<_AddEventSheet> {
+  final _ctrl = TextEditingController();
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  void _save() {
+    final name = _ctrl.text.trim();
+    if (name.isEmpty) return;
+    ref.read(toyDaoProvider).addEvent(toyId: widget.toyId, name: name);
+    Navigator.of(context).pop();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final bottom = MediaQuery.of(context).viewInsets.bottom;
+    return Padding(
+      padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + bottom),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text('Täze dabara', style: AppTextStyles.bodyStrong),
+          const SizedBox(height: 12),
+          TextField(
+            controller: _ctrl,
+            autofocus: true,
+            textCapitalization: TextCapitalization.sentences,
+            decoration: const InputDecoration(hintText: 'Dabaranyň ady'),
+            onSubmitted: (_) => _save(),
+          ),
+          const SizedBox(height: 16),
+          SizedBox(
+            width: double.infinity,
+            child: DialogPrimaryButton(label: 'Goş', onPressed: _save),
+          ),
         ],
       ),
     );
