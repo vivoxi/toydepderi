@@ -122,7 +122,7 @@ This is the one screen where vibe-coding speed is a *trap* — code that compile
 
 The information architecture is decided up front because navigation structure is the one thing that's expensive to rework after the app is built; the visual skin (festive brand, card art) is deferred because it's a cheap theme-token swap on the inherited design system.
 
-**Five flat bottom tabs** — order left→right, with the retention core **centered**: Toý · Myhmanlar · **Sowgatlar** · Býujet · Köpräk.
+**Five flat bottom tabs** — order left→right, with the retention core **centered**: Toý · Myhmanlar · **Sowgatlar** · Býujet · Başga.
 
 | Tab | TK label | Holds | Note |
 |---|---|---|---|
@@ -130,7 +130,7 @@ The information architecture is decided up front because navigation structure is
 | Guests | **Myhmanlar** | The guest×event matrix | make-or-break #1 |
 | Gifts | **Sowgatlar** | Batch gift entry (make-or-break #2) + reciprocity search | **center tab** — retention core; household-wide under the hood |
 | Budget | **Býujet** | Planned vs actual per-event/whole-toý; vendor deposits & payments | |
-| More | **Köpräk** | Tasks, invitation cards, backup, settings, license, people/contacts | low-frequency drawer |
+| More | **Başga** | Işler (tasks), Adamlar (people), invitation cards, → Sazlamalar (settings, which holds backup/license/dil) | low-frequency hub; "Başga" = "Other" (Köpräk was a stiff calque of "More") |
 
 Sowgatlar sits in the center slot deliberately: it is the one tab opened for the app's whole multi-decade life (the planning tabs go quiet after the wedding), so it gets the most reachable position.
 

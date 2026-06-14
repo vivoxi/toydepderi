@@ -8,6 +8,7 @@ import 'package:toy_depderi/core/theme/app_colors.dart';
 import 'package:toy_depderi/features/auth/presentation/pin_provider.dart';
 import 'package:toy_depderi/features/auth/presentation/pin_screen.dart';
 import 'package:toy_depderi/features/budget/presentation/byujet_screen.dart';
+import 'package:toy_depderi/features/more/presentation/basga_screen.dart';
 import 'package:toy_depderi/features/gifts/presentation/sowgatlar_screen.dart';
 import 'package:toy_depderi/features/guests/presentation/myhmanlar_screen.dart';
 import 'package:toy_depderi/features/guide/presentation/guide_screen.dart';
@@ -72,7 +73,11 @@ int navIndexForLocation(String location) {
   if (location.startsWith('/app/myhmanlar')) return 1;
   if (location.startsWith('/app/sowgatlar')) return 2;
   if (location.startsWith('/app/byujet')) return 3;
-  if (location.startsWith('/app/settings')) return 4;
+  // Settings is reached from inside the Başga hub, so keep that tab lit there.
+  if (location.startsWith('/app/basga') ||
+      location.startsWith('/app/settings')) {
+    return 4;
+  }
   return 0;
 }
 
@@ -133,10 +138,10 @@ class _MainShell extends ConsumerWidget {
                   onTap: () => context.go('/app/byujet'),
                 ),
                 _NavItem(
-                  icon: Icons.settings_rounded,
-                  label: l.settings,
+                  icon: Icons.grid_view_rounded,
+                  label: 'Başga',
                   isActive: currentIndex == 4,
-                  onTap: () => context.go('/app/settings'),
+                  onTap: () => context.go('/app/basga'),
                 ),
               ]),
             ),
@@ -234,6 +239,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               builder: (_, __) => const SowgatlarScreen()),
           GoRoute(
               path: '/app/byujet', builder: (_, __) => const ByujetScreen()),
+          GoRoute(
+              path: '/app/basga', builder: (_, __) => const BasgaScreen()),
           GoRoute(
               path: '/app/settings',
               builder: (_, __) => const SettingsScreen()),

@@ -164,11 +164,15 @@ void main() {
   });
 
   group('navIndexForLocation', () {
-    test('home→0, myhmanlar→1, sowgatlar→2, byujet→3, settings→4', () {
+    test('home→0, myhmanlar→1, sowgatlar→2, byujet→3, basga→4', () {
       expect(navIndexForLocation('/app/home'), 0);
       expect(navIndexForLocation('/app/myhmanlar'), 1);
       expect(navIndexForLocation('/app/sowgatlar'), 2);
       expect(navIndexForLocation('/app/byujet'), 3);
+      expect(navIndexForLocation('/app/basga'), 4);
+    });
+
+    test('settings is reached from the Başga hub, so it lights that tab', () {
       expect(navIndexForLocation('/app/settings'), 4);
     });
   });
