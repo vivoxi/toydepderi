@@ -36,6 +36,9 @@ class Toys extends Table {
   TextColumn get groomName => text().nullable()();
   DateTimeColumn get startDate => dateTime().nullable()();
   DateTimeColumn get endDate => dateTime().nullable()();
+  // The chosen celebration preset id (wedding, sunnet, …). Null = not yet
+  // configured, which triggers the first-launch picker.
+  TextColumn get celebrationKind => text().nullable()();
   BoolColumn get isActive => boolean().withDefault(const Constant(true))();
   DateTimeColumn get createdAt => dateTime()();
   DateTimeColumn get updatedAt => dateTime()();
@@ -299,7 +302,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -322,6 +325,11 @@ class AppDatabase extends _$AppDatabase {
               'CREATE INDEX idx_expenses_category ON expenses(category_id)');
           await customStatement(
               'CREATE INDEX idx_loan_payments_loan ON loan_payments(loan_id)');
+        },
+        onUpgrade: (m, from, to) async {
+          if (from < 2) {
+            await m.addColumn(toys, toys.celebrationKind);
+          }
         },
         beforeOpen: (details) async {
           await customStatement('PRAGMA foreign_keys = ON');

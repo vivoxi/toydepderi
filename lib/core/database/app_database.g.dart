@@ -320,6 +320,12 @@ class $ToysTable extends Toys with TableInfo<$ToysTable, ToyRow> {
   late final GeneratedColumn<DateTime> endDate = GeneratedColumn<DateTime>(
       'end_date', aliasedName, true,
       type: DriftSqlType.dateTime, requiredDuringInsert: false);
+  static const VerificationMeta _celebrationKindMeta =
+      const VerificationMeta('celebrationKind');
+  @override
+  late final GeneratedColumn<String> celebrationKind = GeneratedColumn<String>(
+      'celebration_kind', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
   static const VerificationMeta _isActiveMeta =
       const VerificationMeta('isActive');
   @override
@@ -351,6 +357,7 @@ class $ToysTable extends Toys with TableInfo<$ToysTable, ToyRow> {
         groomName,
         startDate,
         endDate,
+        celebrationKind,
         isActive,
         createdAt,
         updatedAt
@@ -400,6 +407,12 @@ class $ToysTable extends Toys with TableInfo<$ToysTable, ToyRow> {
       context.handle(_endDateMeta,
           endDate.isAcceptableOrUnknown(data['end_date']!, _endDateMeta));
     }
+    if (data.containsKey('celebration_kind')) {
+      context.handle(
+          _celebrationKindMeta,
+          celebrationKind.isAcceptableOrUnknown(
+              data['celebration_kind']!, _celebrationKindMeta));
+    }
     if (data.containsKey('is_active')) {
       context.handle(_isActiveMeta,
           isActive.isAcceptableOrUnknown(data['is_active']!, _isActiveMeta));
@@ -439,6 +452,8 @@ class $ToysTable extends Toys with TableInfo<$ToysTable, ToyRow> {
           .read(DriftSqlType.dateTime, data['${effectivePrefix}start_date']),
       endDate: attachedDatabase.typeMapping
           .read(DriftSqlType.dateTime, data['${effectivePrefix}end_date']),
+      celebrationKind: attachedDatabase.typeMapping.read(
+          DriftSqlType.string, data['${effectivePrefix}celebration_kind']),
       isActive: attachedDatabase.typeMapping
           .read(DriftSqlType.bool, data['${effectivePrefix}is_active'])!,
       createdAt: attachedDatabase.typeMapping
@@ -462,6 +477,7 @@ class ToyRow extends DataClass implements Insertable<ToyRow> {
   final String? groomName;
   final DateTime? startDate;
   final DateTime? endDate;
+  final String? celebrationKind;
   final bool isActive;
   final DateTime createdAt;
   final DateTime updatedAt;
@@ -473,6 +489,7 @@ class ToyRow extends DataClass implements Insertable<ToyRow> {
       this.groomName,
       this.startDate,
       this.endDate,
+      this.celebrationKind,
       required this.isActive,
       required this.createdAt,
       required this.updatedAt});
@@ -493,6 +510,9 @@ class ToyRow extends DataClass implements Insertable<ToyRow> {
     }
     if (!nullToAbsent || endDate != null) {
       map['end_date'] = Variable<DateTime>(endDate);
+    }
+    if (!nullToAbsent || celebrationKind != null) {
+      map['celebration_kind'] = Variable<String>(celebrationKind);
     }
     map['is_active'] = Variable<bool>(isActive);
     map['created_at'] = Variable<DateTime>(createdAt);
@@ -517,6 +537,9 @@ class ToyRow extends DataClass implements Insertable<ToyRow> {
       endDate: endDate == null && nullToAbsent
           ? const Value.absent()
           : Value(endDate),
+      celebrationKind: celebrationKind == null && nullToAbsent
+          ? const Value.absent()
+          : Value(celebrationKind),
       isActive: Value(isActive),
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
@@ -534,6 +557,7 @@ class ToyRow extends DataClass implements Insertable<ToyRow> {
       groomName: serializer.fromJson<String?>(json['groomName']),
       startDate: serializer.fromJson<DateTime?>(json['startDate']),
       endDate: serializer.fromJson<DateTime?>(json['endDate']),
+      celebrationKind: serializer.fromJson<String?>(json['celebrationKind']),
       isActive: serializer.fromJson<bool>(json['isActive']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
@@ -550,6 +574,7 @@ class ToyRow extends DataClass implements Insertable<ToyRow> {
       'groomName': serializer.toJson<String?>(groomName),
       'startDate': serializer.toJson<DateTime?>(startDate),
       'endDate': serializer.toJson<DateTime?>(endDate),
+      'celebrationKind': serializer.toJson<String?>(celebrationKind),
       'isActive': serializer.toJson<bool>(isActive),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
@@ -564,6 +589,7 @@ class ToyRow extends DataClass implements Insertable<ToyRow> {
           Value<String?> groomName = const Value.absent(),
           Value<DateTime?> startDate = const Value.absent(),
           Value<DateTime?> endDate = const Value.absent(),
+          Value<String?> celebrationKind = const Value.absent(),
           bool? isActive,
           DateTime? createdAt,
           DateTime? updatedAt}) =>
@@ -575,6 +601,9 @@ class ToyRow extends DataClass implements Insertable<ToyRow> {
         groomName: groomName.present ? groomName.value : this.groomName,
         startDate: startDate.present ? startDate.value : this.startDate,
         endDate: endDate.present ? endDate.value : this.endDate,
+        celebrationKind: celebrationKind.present
+            ? celebrationKind.value
+            : this.celebrationKind,
         isActive: isActive ?? this.isActive,
         createdAt: createdAt ?? this.createdAt,
         updatedAt: updatedAt ?? this.updatedAt,
@@ -589,6 +618,9 @@ class ToyRow extends DataClass implements Insertable<ToyRow> {
       groomName: data.groomName.present ? data.groomName.value : this.groomName,
       startDate: data.startDate.present ? data.startDate.value : this.startDate,
       endDate: data.endDate.present ? data.endDate.value : this.endDate,
+      celebrationKind: data.celebrationKind.present
+          ? data.celebrationKind.value
+          : this.celebrationKind,
       isActive: data.isActive.present ? data.isActive.value : this.isActive,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
@@ -605,6 +637,7 @@ class ToyRow extends DataClass implements Insertable<ToyRow> {
           ..write('groomName: $groomName, ')
           ..write('startDate: $startDate, ')
           ..write('endDate: $endDate, ')
+          ..write('celebrationKind: $celebrationKind, ')
           ..write('isActive: $isActive, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt')
@@ -614,7 +647,7 @@ class ToyRow extends DataClass implements Insertable<ToyRow> {
 
   @override
   int get hashCode => Object.hash(id, householdId, title, brideName, groomName,
-      startDate, endDate, isActive, createdAt, updatedAt);
+      startDate, endDate, celebrationKind, isActive, createdAt, updatedAt);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -626,6 +659,7 @@ class ToyRow extends DataClass implements Insertable<ToyRow> {
           other.groomName == this.groomName &&
           other.startDate == this.startDate &&
           other.endDate == this.endDate &&
+          other.celebrationKind == this.celebrationKind &&
           other.isActive == this.isActive &&
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt);
@@ -639,6 +673,7 @@ class ToysCompanion extends UpdateCompanion<ToyRow> {
   final Value<String?> groomName;
   final Value<DateTime?> startDate;
   final Value<DateTime?> endDate;
+  final Value<String?> celebrationKind;
   final Value<bool> isActive;
   final Value<DateTime> createdAt;
   final Value<DateTime> updatedAt;
@@ -651,6 +686,7 @@ class ToysCompanion extends UpdateCompanion<ToyRow> {
     this.groomName = const Value.absent(),
     this.startDate = const Value.absent(),
     this.endDate = const Value.absent(),
+    this.celebrationKind = const Value.absent(),
     this.isActive = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
@@ -664,6 +700,7 @@ class ToysCompanion extends UpdateCompanion<ToyRow> {
     this.groomName = const Value.absent(),
     this.startDate = const Value.absent(),
     this.endDate = const Value.absent(),
+    this.celebrationKind = const Value.absent(),
     this.isActive = const Value.absent(),
     required DateTime createdAt,
     required DateTime updatedAt,
@@ -681,6 +718,7 @@ class ToysCompanion extends UpdateCompanion<ToyRow> {
     Expression<String>? groomName,
     Expression<DateTime>? startDate,
     Expression<DateTime>? endDate,
+    Expression<String>? celebrationKind,
     Expression<bool>? isActive,
     Expression<DateTime>? createdAt,
     Expression<DateTime>? updatedAt,
@@ -694,6 +732,7 @@ class ToysCompanion extends UpdateCompanion<ToyRow> {
       if (groomName != null) 'groom_name': groomName,
       if (startDate != null) 'start_date': startDate,
       if (endDate != null) 'end_date': endDate,
+      if (celebrationKind != null) 'celebration_kind': celebrationKind,
       if (isActive != null) 'is_active': isActive,
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
@@ -709,6 +748,7 @@ class ToysCompanion extends UpdateCompanion<ToyRow> {
       Value<String?>? groomName,
       Value<DateTime?>? startDate,
       Value<DateTime?>? endDate,
+      Value<String?>? celebrationKind,
       Value<bool>? isActive,
       Value<DateTime>? createdAt,
       Value<DateTime>? updatedAt,
@@ -721,6 +761,7 @@ class ToysCompanion extends UpdateCompanion<ToyRow> {
       groomName: groomName ?? this.groomName,
       startDate: startDate ?? this.startDate,
       endDate: endDate ?? this.endDate,
+      celebrationKind: celebrationKind ?? this.celebrationKind,
       isActive: isActive ?? this.isActive,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
@@ -752,6 +793,9 @@ class ToysCompanion extends UpdateCompanion<ToyRow> {
     if (endDate.present) {
       map['end_date'] = Variable<DateTime>(endDate.value);
     }
+    if (celebrationKind.present) {
+      map['celebration_kind'] = Variable<String>(celebrationKind.value);
+    }
     if (isActive.present) {
       map['is_active'] = Variable<bool>(isActive.value);
     }
@@ -777,6 +821,7 @@ class ToysCompanion extends UpdateCompanion<ToyRow> {
           ..write('groomName: $groomName, ')
           ..write('startDate: $startDate, ')
           ..write('endDate: $endDate, ')
+          ..write('celebrationKind: $celebrationKind, ')
           ..write('isActive: $isActive, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
@@ -7179,6 +7224,7 @@ typedef $$ToysTableCreateCompanionBuilder = ToysCompanion Function({
   Value<String?> groomName,
   Value<DateTime?> startDate,
   Value<DateTime?> endDate,
+  Value<String?> celebrationKind,
   Value<bool> isActive,
   required DateTime createdAt,
   required DateTime updatedAt,
@@ -7192,6 +7238,7 @@ typedef $$ToysTableUpdateCompanionBuilder = ToysCompanion Function({
   Value<String?> groomName,
   Value<DateTime?> startDate,
   Value<DateTime?> endDate,
+  Value<String?> celebrationKind,
   Value<bool> isActive,
   Value<DateTime> createdAt,
   Value<DateTime> updatedAt,
@@ -7300,6 +7347,10 @@ class $$ToysTableFilterComposer extends Composer<_$AppDatabase, $ToysTable> {
 
   ColumnFilters<DateTime> get endDate => $composableBuilder(
       column: $table.endDate, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get celebrationKind => $composableBuilder(
+      column: $table.celebrationKind,
+      builder: (column) => ColumnFilters(column));
 
   ColumnFilters<bool> get isActive => $composableBuilder(
       column: $table.isActive, builder: (column) => ColumnFilters(column));
@@ -7441,6 +7492,10 @@ class $$ToysTableOrderingComposer extends Composer<_$AppDatabase, $ToysTable> {
   ColumnOrderings<DateTime> get endDate => $composableBuilder(
       column: $table.endDate, builder: (column) => ColumnOrderings(column));
 
+  ColumnOrderings<String> get celebrationKind => $composableBuilder(
+      column: $table.celebrationKind,
+      builder: (column) => ColumnOrderings(column));
+
   ColumnOrderings<bool> get isActive => $composableBuilder(
       column: $table.isActive, builder: (column) => ColumnOrderings(column));
 
@@ -7497,6 +7552,9 @@ class $$ToysTableAnnotationComposer
 
   GeneratedColumn<DateTime> get endDate =>
       $composableBuilder(column: $table.endDate, builder: (column) => column);
+
+  GeneratedColumn<String> get celebrationKind => $composableBuilder(
+      column: $table.celebrationKind, builder: (column) => column);
 
   GeneratedColumn<bool> get isActive =>
       $composableBuilder(column: $table.isActive, builder: (column) => column);
@@ -7647,6 +7705,7 @@ class $$ToysTableTableManager extends RootTableManager<
             Value<String?> groomName = const Value.absent(),
             Value<DateTime?> startDate = const Value.absent(),
             Value<DateTime?> endDate = const Value.absent(),
+            Value<String?> celebrationKind = const Value.absent(),
             Value<bool> isActive = const Value.absent(),
             Value<DateTime> createdAt = const Value.absent(),
             Value<DateTime> updatedAt = const Value.absent(),
@@ -7660,6 +7719,7 @@ class $$ToysTableTableManager extends RootTableManager<
             groomName: groomName,
             startDate: startDate,
             endDate: endDate,
+            celebrationKind: celebrationKind,
             isActive: isActive,
             createdAt: createdAt,
             updatedAt: updatedAt,
@@ -7673,6 +7733,7 @@ class $$ToysTableTableManager extends RootTableManager<
             Value<String?> groomName = const Value.absent(),
             Value<DateTime?> startDate = const Value.absent(),
             Value<DateTime?> endDate = const Value.absent(),
+            Value<String?> celebrationKind = const Value.absent(),
             Value<bool> isActive = const Value.absent(),
             required DateTime createdAt,
             required DateTime updatedAt,
@@ -7686,6 +7747,7 @@ class $$ToysTableTableManager extends RootTableManager<
             groomName: groomName,
             startDate: startDate,
             endDate: endDate,
+            celebrationKind: celebrationKind,
             isActive: isActive,
             createdAt: createdAt,
             updatedAt: updatedAt,

@@ -101,4 +101,19 @@ void main() {
         .fold<int>(0, (sum, p) => sum + p.amount);
     expect(loan.amount - paid, 600000); // 6000.00 manat still owed
   });
+
+  test('toys carry a nullable celebrationKind, null on the seeded toý',
+      () async {
+    final seeded =
+        await (db.select(db.toys)..where((t) => t.id.equals('toy-default')))
+            .getSingle();
+    expect(seeded.celebrationKind, isNull);
+
+    await (db.update(db.toys)..where((t) => t.id.equals('toy-default')))
+        .write(const ToysCompanion(celebrationKind: Value('wedding')));
+    final after =
+        await (db.select(db.toys)..where((t) => t.id.equals('toy-default')))
+            .getSingle();
+    expect(after.celebrationKind, 'wedding');
+  });
 }
