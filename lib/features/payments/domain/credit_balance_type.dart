@@ -1,1 +1,0 @@
-enum CreditBalanceType { overpayment, advance }

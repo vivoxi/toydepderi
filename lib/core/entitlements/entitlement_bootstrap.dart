@@ -44,16 +44,8 @@ final entitlementBootstrapProvider = FutureProvider<void>((ref) async {
     final firstLaunchService = ref.read(firstLaunchServiceProvider);
 
     final isGrandfathered = await firstLaunchService.resolveGrandfathered(
-      existingRecordCount: () async {
-        // Sum contacts + entries + payments
-        final contactsCount =
-            await ref.read(contactsCountProvider.future);
-        final entriesCount =
-            await ref.read(entriesCountProvider.future);
-        final paymentsCount =
-            await ref.read(paymentsCountProvider.future);
-        return contactsCount + entriesCount + paymentsCount;
-      },
+      // Toý is a fresh app with no pre-monetization trader data to detect.
+      existingRecordCount: () async => 0,
     );
 
     ref.read(grandfatheredProvider.notifier).state = isGrandfathered;

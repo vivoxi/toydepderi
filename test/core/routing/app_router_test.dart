@@ -97,7 +97,7 @@ void main() {
         onboardingSeen: true,
         location: '/pin',
       );
-      expect(result, equals('/app/dashboard'));
+      expect(result, equals('/app/home'));
     });
 
     test('Redirect away from onboarding screen when authenticated and already seen', () {
@@ -106,7 +106,7 @@ void main() {
         onboardingSeen: true,
         location: '/onboarding',
       );
-      expect(result, equals('/app/dashboard'));
+      expect(result, equals('/app/home'));
     });
 
     test(
@@ -164,17 +164,9 @@ void main() {
   });
 
   group('navIndexForLocation', () {
-    test('maps ledger-ish routes to Hasaplar, notes to Bellikler, etc.', () {
-      expect(navIndexForLocation('/app/dashboard'), 0);
-      expect(navIndexForLocation('/app/transactions'), 1);
-      expect(navIndexForLocation('/app/entries/new'), 1);
-      expect(navIndexForLocation('/app/payments/new'), 1);
-      expect(navIndexForLocation('/app/expenses'), 1);
-      expect(navIndexForLocation('/app/kassa'), 1);
-      expect(navIndexForLocation('/app/inbox'), 2);
-      expect(navIndexForLocation('/app/capture'), 2);
-      expect(navIndexForLocation('/app/contacts'), 3);
-      expect(navIndexForLocation('/app/settings'), -1); // no active tab
+    test('home maps to tab 0, settings to tab 1', () {
+      expect(navIndexForLocation('/app/home'), 0);
+      expect(navIndexForLocation('/app/settings'), 1);
     });
   });
 }
