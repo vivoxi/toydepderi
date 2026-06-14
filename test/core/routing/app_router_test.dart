@@ -164,10 +164,11 @@ void main() {
   });
 
   group('navIndexForLocation', () {
-    test('home→0, myhmanlar→1, settings→2', () {
+    test('home→0, myhmanlar→1, sowgatlar→2, settings→3', () {
       expect(navIndexForLocation('/app/home'), 0);
       expect(navIndexForLocation('/app/myhmanlar'), 1);
-      expect(navIndexForLocation('/app/settings'), 2);
+      expect(navIndexForLocation('/app/sowgatlar'), 2);
+      expect(navIndexForLocation('/app/settings'), 3);
     });
   });
 }

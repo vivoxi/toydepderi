@@ -7,6 +7,7 @@ import 'package:toy_depderi/core/localization/l10n.dart';
 import 'package:toy_depderi/core/theme/app_colors.dart';
 import 'package:toy_depderi/features/auth/presentation/pin_provider.dart';
 import 'package:toy_depderi/features/auth/presentation/pin_screen.dart';
+import 'package:toy_depderi/features/gifts/presentation/sowgatlar_screen.dart';
 import 'package:toy_depderi/features/guests/presentation/myhmanlar_screen.dart';
 import 'package:toy_depderi/features/guide/presentation/guide_screen.dart';
 import 'package:toy_depderi/features/license/presentation/license_screen.dart';
@@ -68,7 +69,8 @@ String? resolveRedirect({
 /// Active bottom-nav index for a location.
 int navIndexForLocation(String location) {
   if (location.startsWith('/app/myhmanlar')) return 1;
-  if (location.startsWith('/app/settings')) return 2;
+  if (location.startsWith('/app/sowgatlar')) return 2;
+  if (location.startsWith('/app/settings')) return 3;
   return 0;
 }
 
@@ -117,9 +119,15 @@ class _MainShell extends ConsumerWidget {
                   onTap: () => context.go('/app/myhmanlar'),
                 ),
                 _NavItem(
+                  icon: Icons.card_giftcard_rounded,
+                  label: 'Sowgatlar',
+                  isActive: currentIndex == 2,
+                  onTap: () => context.go('/app/sowgatlar'),
+                ),
+                _NavItem(
                   icon: Icons.settings_rounded,
                   label: l.settings,
-                  isActive: currentIndex == 2,
+                  isActive: currentIndex == 3,
                   onTap: () => context.go('/app/settings'),
                 ),
               ]),
@@ -213,6 +221,9 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(
               path: '/app/myhmanlar',
               builder: (_, __) => const MyhmanlarScreen()),
+          GoRoute(
+              path: '/app/sowgatlar',
+              builder: (_, __) => const SowgatlarScreen()),
           GoRoute(
               path: '/app/settings',
               builder: (_, __) => const SettingsScreen()),
