@@ -164,9 +164,10 @@ void main() {
   });
 
   group('navIndexForLocation', () {
-    test('home maps to tab 0, settings to tab 1', () {
+    test('home→0, myhmanlar→1, settings→2', () {
       expect(navIndexForLocation('/app/home'), 0);
-      expect(navIndexForLocation('/app/settings'), 1);
+      expect(navIndexForLocation('/app/myhmanlar'), 1);
+      expect(navIndexForLocation('/app/settings'), 2);
     });
   });
 }
