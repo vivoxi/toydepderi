@@ -321,7 +321,7 @@ class AppLocalizationsTk extends AppLocalizations {
   String get confirm => 'Tassykla';
 
   @override
-  String get delete => 'Öçür';
+  String get delete => 'Poz';
 
   @override
   String get edit => 'Üýtget';
@@ -1851,15 +1851,15 @@ class AppLocalizationsTk extends AppLocalizations {
   String get toyRenameEvent => 'Dabarany üýtget';
 
   @override
-  String get toyDeleteEventTitle => 'Dabarany aýyrmak';
+  String get toyDeleteEventTitle => 'Dabarany pozmak';
 
   @override
   String toyDeleteEventBody(String name, int count) {
-    return '«$name» dabarasynda $count myhman bar. Ony aýyrmaly?';
+    return '«$name» dabarasynda $count myhman bar. Ony pozmaly?';
   }
 
   @override
-  String get toyDeleteConfirm => 'Aýyr';
+  String get toyDeleteConfirm => 'Poz';
 
   @override
   String toyLoadError(String error) {

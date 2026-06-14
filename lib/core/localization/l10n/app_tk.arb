@@ -122,7 +122,7 @@
   "save": "Sakla",
   "cancel": "Ýatyr",
   "confirm": "Tassykla",
-  "delete": "Öçür",
+  "delete": "Poz",
   "edit": "Üýtget",
   "amount": "Mukdar",
   "currency": "Walýuta",
@@ -777,8 +777,8 @@
   "toyEventNameHint": "Dabaranyň ady",
   "toyAddButton": "Goş",
   "toyRenameEvent": "Dabarany üýtget",
-  "toyDeleteEventTitle": "Dabarany aýyrmak",
-  "toyDeleteEventBody": "«{name}» dabarasynda {count} myhman bar. Ony aýyrmaly?",
+  "toyDeleteEventTitle": "Dabarany pozmak",
+  "toyDeleteEventBody": "«{name}» dabarasynda {count} myhman bar. Ony pozmaly?",
   "@toyDeleteEventBody": {
     "placeholders": {
       "name": {
@@ -789,7 +789,7 @@
       }
     }
   },
-  "toyDeleteConfirm": "Aýyr",
+  "toyDeleteConfirm": "Poz",
   "toyLoadError": "Ýalňyşlyk: {error}",
   "@toyLoadError": {
     "placeholders": {

@@ -707,7 +707,7 @@ abstract class AppLocalizations {
   /// No description provided for @delete.
   ///
   /// In tk, this message translates to:
-  /// **'Öçür'**
+  /// **'Poz'**
   String get delete;
 
   /// No description provided for @edit.
@@ -3599,19 +3599,19 @@ abstract class AppLocalizations {
   /// No description provided for @toyDeleteEventTitle.
   ///
   /// In tk, this message translates to:
-  /// **'Dabarany aýyrmak'**
+  /// **'Dabarany pozmak'**
   String get toyDeleteEventTitle;
 
   /// No description provided for @toyDeleteEventBody.
   ///
   /// In tk, this message translates to:
-  /// **'«{name}» dabarasynda {count} myhman bar. Ony aýyrmaly?'**
+  /// **'«{name}» dabarasynda {count} myhman bar. Ony pozmaly?'**
   String toyDeleteEventBody(String name, int count);
 
   /// No description provided for @toyDeleteConfirm.
   ///
   /// In tk, this message translates to:
-  /// **'Aýyr'**
+  /// **'Poz'**
   String get toyDeleteConfirm;
 
   /// No description provided for @toyLoadError.
