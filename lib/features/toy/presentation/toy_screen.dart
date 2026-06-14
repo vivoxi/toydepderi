@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:toy_depderi/core/database/app_database.dart';
+import 'package:toy_depderi/core/localization/l10n.dart';
 import 'package:toy_depderi/core/theme/app_colors.dart';
 import 'package:toy_depderi/core/theme/app_text_styles.dart';
 import 'package:toy_depderi/core/widgets/confirmation_dialog.dart';
@@ -14,6 +15,7 @@ class ToyScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
     final toy = ref.watch(activeToyProvider).valueOrNull;
     final eventsAsync = ref.watch(toyEventsProvider);
     final totalGuests = ref.watch(toyTotalGuestsProvider);
@@ -24,7 +26,7 @@ class ToyScreen extends ConsumerWidget {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
           children: [
-            const Text('Toý', style: AppTextStyles.title),
+            Text(l10n.toyTitle, style: AppTextStyles.title),
             const SizedBox(height: 2),
             Text(
               toy?.title ?? '',
@@ -36,14 +38,14 @@ class ToyScreen extends ConsumerWidget {
               children: [
                 Expanded(
                   child: _StatCard(
-                    label: 'Jemi myhman',
+                    label: l10n.toyTotalGuests,
                     value: '$totalGuests',
                   ),
                 ),
                 const SizedBox(width: 8),
                 Expanded(
                   child: _StatCard(
-                    label: 'Dabaralar',
+                    label: l10n.toyEvents,
                     value: '${eventsAsync.valueOrNull?.length ?? 0}',
                   ),
                 ),
@@ -54,21 +56,22 @@ class ToyScreen extends ConsumerWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text('Dabaralar', style: AppTextStyles.bodyStrong),
+                Text(l10n.toyEvents, style: AppTextStyles.bodyStrong),
                 InkWell(
                   onTap: toy == null
                       ? null
                       : () => _openAddSheet(context, ref, toy.id),
                   borderRadius: BorderRadius.circular(8),
-                  child: const Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
                     child: Row(
                       children: [
-                        Icon(Icons.add_rounded, size: 16, color: AppColors.primary),
-                        SizedBox(width: 4),
-                        Text('Dabara goş',
-                            style:
-                                TextStyle(fontSize: 13, color: AppColors.primary)),
+                        const Icon(Icons.add_rounded,
+                            size: 16, color: AppColors.primary),
+                        const SizedBox(width: 4),
+                        Text(l10n.toyAddEvent,
+                            style: const TextStyle(
+                                fontSize: 13, color: AppColors.primary)),
                       ],
                     ),
                   ),
@@ -84,15 +87,15 @@ class ToyScreen extends ConsumerWidget {
               ),
               error: (e, _) => Padding(
                 padding: const EdgeInsets.symmetric(vertical: 24),
-                child: Text('Ýalňyşlyk: $e',
+                child: Text(l10n.toyLoadError(e.toString()),
                     style: const TextStyle(color: AppColors.text3)),
               ),
               data: (events) {
                 if (events.isEmpty) {
-                  return const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 24),
-                    child: Text('Entek dabara ýok.',
-                        style: TextStyle(color: AppColors.text3)),
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 24),
+                    child: Text(l10n.toyNoEvents,
+                        style: const TextStyle(color: AppColors.text3)),
                   );
                 }
                 return ReorderableListView.builder(
@@ -291,6 +294,7 @@ class _AddEventSheetState extends ConsumerState<_AddEventSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final bottom = MediaQuery.of(context).viewInsets.bottom;
     return Padding(
       padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + bottom),
@@ -298,19 +302,19 @@ class _AddEventSheetState extends ConsumerState<_AddEventSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Täze dabara', style: AppTextStyles.bodyStrong),
+          Text(l10n.toyNewEvent, style: AppTextStyles.bodyStrong),
           const SizedBox(height: 12),
           TextField(
             controller: _ctrl,
             autofocus: true,
             textCapitalization: TextCapitalization.sentences,
-            decoration: const InputDecoration(hintText: 'Dabaranyň ady'),
+            decoration: InputDecoration(hintText: l10n.toyEventNameHint),
             onSubmitted: (_) => _save(),
           ),
           const SizedBox(height: 16),
           SizedBox(
             width: double.infinity,
-            child: DialogPrimaryButton(label: 'Goş', onPressed: _save),
+            child: DialogPrimaryButton(label: l10n.toyAddButton, onPressed: _save),
           ),
         ],
       ),
@@ -320,24 +324,25 @@ class _AddEventSheetState extends ConsumerState<_AddEventSheet> {
 
 Future<void> _renameDialog(
     BuildContext context, WidgetRef ref, EventRow e) async {
+  final l10n = AppLocalizations.of(context)!;
   final controller = TextEditingController(text: e.name);
   await showDialog<void>(
     context: context,
     builder: (dctx) => AppDialog(
-      title: 'Dabarany üýtget',
+      title: l10n.toyRenameEvent,
       content: TextField(
         controller: controller,
         autofocus: true,
         textCapitalization: TextCapitalization.sentences,
-        decoration: const InputDecoration(hintText: 'Dabaranyň ady'),
+        decoration: InputDecoration(hintText: l10n.toyEventNameHint),
       ),
       actions: [
         DialogSecondaryButton(
-          label: 'Goýbolsun',
+          label: l10n.cancel,
           onPressed: () => Navigator.of(dctx).pop(),
         ),
         DialogPrimaryButton(
-          label: 'Sakla',
+          label: l10n.save,
           onPressed: () {
             final name = controller.text.trim();
             if (name.isNotEmpty) ref.read(toyDaoProvider).renameEvent(e.id, name);
@@ -351,14 +356,13 @@ Future<void> _renameDialog(
 
 Future<void> _deleteEvent(
     BuildContext context, WidgetRef ref, EventWithHeadcount e) async {
+  final l10n = AppLocalizations.of(context)!;
   if (e.headcount > 0) {
     final ok = await ConfirmationDialog.show(
       context,
-      title: 'Dabarany aýyrmak',
-      body:
-          '«${e.event.name}» dabarasynda ${e.headcount} myhman bar. Ony aýyrmaly?',
-      confirmLabel: 'Aýyr',
-      cancelLabel: 'Goýbolsun',
+      title: l10n.toyDeleteEventTitle,
+      body: l10n.toyDeleteEventBody(e.event.name, e.headcount),
+      confirmLabel: l10n.toyDeleteConfirm,
       destructive: true,
     );
     if (!ok) return;

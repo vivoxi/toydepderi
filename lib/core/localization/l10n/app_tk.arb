@@ -753,5 +753,49 @@
   "deleteLocalDataBody": "Hasabyňyz öçürildi. Şu telefonda saklanýan hasaplaşyk maglumatlaryny hem öçürmek isleýärsiňizmi? Bu yza gaýtaryp bolmaýar.",
   "deleteLocalDataConfirm": "Telefondan öçür",
   "keepLocalData": "Galdyr",
-  "localDataDeleted": "Telefondaky maglumatlar öçürildi"
+  "localDataDeleted": "Telefondaky maglumatlar öçürildi",
+  "setupTitle": "Näme bellemekçi?",
+  "setupSubtitle": "Dabaranyň görnüşini saýlaň — soň üýtgedip bilersiňiz.",
+  "setupGroupToylar": "Toýlar",
+  "setupGroupDini": "Dini dabaralar",
+  "setupGroupOther": "Beýleki",
+  "setupEventsCount": "{count, plural, other{{count} dabara}}",
+  "@setupEventsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "setupSingleDay": "Bir günlük dabara",
+  "toyTitle": "Toý",
+  "toyTotalGuests": "Jemi myhman",
+  "toyEvents": "Dabaralar",
+  "toyAddEvent": "Dabara goş",
+  "toyNoEvents": "Entek dabara ýok.",
+  "toyNewEvent": "Täze dabara",
+  "toyEventNameHint": "Dabaranyň ady",
+  "toyAddButton": "Goş",
+  "toyRenameEvent": "Dabarany üýtget",
+  "toyDeleteEventTitle": "Dabarany aýyrmak",
+  "toyDeleteEventBody": "«{name}» dabarasynda {count} myhman bar. Ony aýyrmaly?",
+  "@toyDeleteEventBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "toyDeleteConfirm": "Aýyr",
+  "toyLoadError": "Ýalňyşlyk: {error}",
+  "@toyLoadError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  }
 }

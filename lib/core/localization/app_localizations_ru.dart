@@ -1798,4 +1798,78 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get localDataDeleted => 'Данные на телефоне удалены';
+
+  @override
+  String get setupTitle => 'Что отмечаете?';
+
+  @override
+  String get setupSubtitle => 'Выберите тип торжества — позже можно изменить.';
+
+  @override
+  String get setupGroupToylar => 'Торжества';
+
+  @override
+  String get setupGroupDini => 'Религиозные обряды';
+
+  @override
+  String get setupGroupOther => 'Другие';
+
+  @override
+  String setupEventsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count мероприятия',
+      many: '$count мероприятий',
+      few: '$count мероприятия',
+      one: '$count мероприятие',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get setupSingleDay => 'Однодневное торжество';
+
+  @override
+  String get toyTitle => 'Той';
+
+  @override
+  String get toyTotalGuests => 'Всего гостей';
+
+  @override
+  String get toyEvents => 'Мероприятия';
+
+  @override
+  String get toyAddEvent => 'Добавить';
+
+  @override
+  String get toyNoEvents => 'Пока нет мероприятий.';
+
+  @override
+  String get toyNewEvent => 'Новое мероприятие';
+
+  @override
+  String get toyEventNameHint => 'Название мероприятия';
+
+  @override
+  String get toyAddButton => 'Добавить';
+
+  @override
+  String get toyRenameEvent => 'Изменить мероприятие';
+
+  @override
+  String get toyDeleteEventTitle => 'Удалить мероприятие';
+
+  @override
+  String toyDeleteEventBody(String name, int count) {
+    return 'В мероприятии «$name» $count гостей. Удалить его?';
+  }
+
+  @override
+  String get toyDeleteConfirm => 'Удалить';
+
+  @override
+  String toyLoadError(String error) {
+    return 'Ошибка: $error';
+  }
 }

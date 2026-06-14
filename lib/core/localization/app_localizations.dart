@@ -3499,6 +3499,126 @@ abstract class AppLocalizations {
   /// In tk, this message translates to:
   /// **'Telefondaky maglumatlar öçürildi'**
   String get localDataDeleted;
+
+  /// No description provided for @setupTitle.
+  ///
+  /// In tk, this message translates to:
+  /// **'Näme bellemekçi?'**
+  String get setupTitle;
+
+  /// No description provided for @setupSubtitle.
+  ///
+  /// In tk, this message translates to:
+  /// **'Dabaranyň görnüşini saýlaň — soň üýtgedip bilersiňiz.'**
+  String get setupSubtitle;
+
+  /// No description provided for @setupGroupToylar.
+  ///
+  /// In tk, this message translates to:
+  /// **'Toýlar'**
+  String get setupGroupToylar;
+
+  /// No description provided for @setupGroupDini.
+  ///
+  /// In tk, this message translates to:
+  /// **'Dini dabaralar'**
+  String get setupGroupDini;
+
+  /// No description provided for @setupGroupOther.
+  ///
+  /// In tk, this message translates to:
+  /// **'Beýleki'**
+  String get setupGroupOther;
+
+  /// No description provided for @setupEventsCount.
+  ///
+  /// In tk, this message translates to:
+  /// **'{count, plural, other{{count} dabara}}'**
+  String setupEventsCount(int count);
+
+  /// No description provided for @setupSingleDay.
+  ///
+  /// In tk, this message translates to:
+  /// **'Bir günlük dabara'**
+  String get setupSingleDay;
+
+  /// No description provided for @toyTitle.
+  ///
+  /// In tk, this message translates to:
+  /// **'Toý'**
+  String get toyTitle;
+
+  /// No description provided for @toyTotalGuests.
+  ///
+  /// In tk, this message translates to:
+  /// **'Jemi myhman'**
+  String get toyTotalGuests;
+
+  /// No description provided for @toyEvents.
+  ///
+  /// In tk, this message translates to:
+  /// **'Dabaralar'**
+  String get toyEvents;
+
+  /// No description provided for @toyAddEvent.
+  ///
+  /// In tk, this message translates to:
+  /// **'Dabara goş'**
+  String get toyAddEvent;
+
+  /// No description provided for @toyNoEvents.
+  ///
+  /// In tk, this message translates to:
+  /// **'Entek dabara ýok.'**
+  String get toyNoEvents;
+
+  /// No description provided for @toyNewEvent.
+  ///
+  /// In tk, this message translates to:
+  /// **'Täze dabara'**
+  String get toyNewEvent;
+
+  /// No description provided for @toyEventNameHint.
+  ///
+  /// In tk, this message translates to:
+  /// **'Dabaranyň ady'**
+  String get toyEventNameHint;
+
+  /// No description provided for @toyAddButton.
+  ///
+  /// In tk, this message translates to:
+  /// **'Goş'**
+  String get toyAddButton;
+
+  /// No description provided for @toyRenameEvent.
+  ///
+  /// In tk, this message translates to:
+  /// **'Dabarany üýtget'**
+  String get toyRenameEvent;
+
+  /// No description provided for @toyDeleteEventTitle.
+  ///
+  /// In tk, this message translates to:
+  /// **'Dabarany aýyrmak'**
+  String get toyDeleteEventTitle;
+
+  /// No description provided for @toyDeleteEventBody.
+  ///
+  /// In tk, this message translates to:
+  /// **'«{name}» dabarasynda {count} myhman bar. Ony aýyrmaly?'**
+  String toyDeleteEventBody(String name, int count);
+
+  /// No description provided for @toyDeleteConfirm.
+  ///
+  /// In tk, this message translates to:
+  /// **'Aýyr'**
+  String get toyDeleteConfirm;
+
+  /// No description provided for @toyLoadError.
+  ///
+  /// In tk, this message translates to:
+  /// **'Ýalňyşlyk: {error}'**
+  String toyLoadError(String error);
 }
 
 class _AppLocalizationsDelegate

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:toy_depderi/core/localization/l10n.dart';
 import 'package:toy_depderi/core/theme/app_colors.dart';
 import 'package:toy_depderi/core/theme/app_text_styles.dart';
 import 'package:toy_depderi/features/setup/data/setup_service.dart';
@@ -11,11 +12,16 @@ import 'package:toy_depderi/features/toy/presentation/toy_providers.dart';
 class SetupScreen extends ConsumerWidget {
   const SetupScreen({super.key});
 
-  static const _groupTitles = {
-    CelebrationGroup.toylar: 'Toýlar',
-    CelebrationGroup.dini: 'Dini dabaralar',
-    CelebrationGroup.beyleki: 'Beýleki',
-  };
+  String _groupTitle(AppLocalizations l10n, CelebrationGroup group) {
+    switch (group) {
+      case CelebrationGroup.toylar:
+        return l10n.setupGroupToylar;
+      case CelebrationGroup.dini:
+        return l10n.setupGroupDini;
+      case CelebrationGroup.beyleki:
+        return l10n.setupGroupOther;
+    }
+  }
 
   Future<void> _choose(
       BuildContext context, WidgetRef ref, CelebrationPreset preset) async {
@@ -29,24 +35,25 @@ class SetupScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       backgroundColor: AppColors.surfaceSoft,
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 24, 20, 32),
           children: [
-            const Text('Näme bellemekçi?', style: AppTextStyles.title),
+            Text(l10n.setupTitle, style: AppTextStyles.title),
             const SizedBox(height: 4),
-            const Text(
-              'Dabaranyň görnüşini saýlaň — soň üýtgedip bilersiňiz.',
-              style: TextStyle(fontSize: 14, color: AppColors.text3),
+            Text(
+              l10n.setupSubtitle,
+              style: const TextStyle(fontSize: 14, color: AppColors.text3),
             ),
             const SizedBox(height: 20),
             for (final group in CelebrationGroup.values) ...[
               Padding(
                 padding: const EdgeInsets.only(left: 4, bottom: 8, top: 4),
                 child: Text(
-                  _groupTitles[group]!.toUpperCase(),
+                  _groupTitle(l10n, group).toUpperCase(),
                   style: const TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
@@ -77,9 +84,10 @@ class _PresetRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final subtitle = preset.events.length > 1
-        ? '${preset.events.length} dabara'
-        : 'Bir günlük dabara';
+        ? l10n.setupEventsCount(preset.events.length)
+        : l10n.setupSingleDay;
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(14),

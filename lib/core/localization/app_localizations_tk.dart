@@ -1793,4 +1793,76 @@ class AppLocalizationsTk extends AppLocalizations {
 
   @override
   String get localDataDeleted => 'Telefondaky maglumatlar öçürildi';
+
+  @override
+  String get setupTitle => 'Näme bellemekçi?';
+
+  @override
+  String get setupSubtitle =>
+      'Dabaranyň görnüşini saýlaň — soň üýtgedip bilersiňiz.';
+
+  @override
+  String get setupGroupToylar => 'Toýlar';
+
+  @override
+  String get setupGroupDini => 'Dini dabaralar';
+
+  @override
+  String get setupGroupOther => 'Beýleki';
+
+  @override
+  String setupEventsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dabara',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get setupSingleDay => 'Bir günlük dabara';
+
+  @override
+  String get toyTitle => 'Toý';
+
+  @override
+  String get toyTotalGuests => 'Jemi myhman';
+
+  @override
+  String get toyEvents => 'Dabaralar';
+
+  @override
+  String get toyAddEvent => 'Dabara goş';
+
+  @override
+  String get toyNoEvents => 'Entek dabara ýok.';
+
+  @override
+  String get toyNewEvent => 'Täze dabara';
+
+  @override
+  String get toyEventNameHint => 'Dabaranyň ady';
+
+  @override
+  String get toyAddButton => 'Goş';
+
+  @override
+  String get toyRenameEvent => 'Dabarany üýtget';
+
+  @override
+  String get toyDeleteEventTitle => 'Dabarany aýyrmak';
+
+  @override
+  String toyDeleteEventBody(String name, int count) {
+    return '«$name» dabarasynda $count myhman bar. Ony aýyrmaly?';
+  }
+
+  @override
+  String get toyDeleteConfirm => 'Aýyr';
+
+  @override
+  String toyLoadError(String error) {
+    return 'Ýalňyşlyk: $error';
+  }
 }
