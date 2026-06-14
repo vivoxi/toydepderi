@@ -24,3 +24,15 @@ final invitedKeysProvider = StreamProvider<Set<String>>((ref) {
       .watchInvitations(eventIds)
       .map((rows) => {for (final r in rows) '${r.eventId}|${r.personId}'});
 });
+
+/// Party size per invitation, keyed `eventId|personId` — drives the count
+/// shown in each matrix cell.
+final invitationPartySizesProvider = StreamProvider<Map<String, int>>((ref) {
+  final events = ref.watch(toyEventsProvider).valueOrNull ?? const [];
+  final eventIds = events.map((e) => e.event.id).toList();
+  return ref.watch(guestDaoProvider).watchInvitations(eventIds).map(
+        (rows) => {
+          for (final r in rows) '${r.eventId}|${r.personId}': r.partySize,
+        },
+      );
+});

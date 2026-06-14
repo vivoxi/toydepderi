@@ -41,4 +41,15 @@ void main() {
     final inv = (await dao.watchInvitations(['evt-gelin-toyy']).first).single;
     expect(inv.partySize, 8);
   });
+
+  test('addPeople bulk-inserts trimmed, non-blank, de-duplicated names',
+      () async {
+    final count = await dao.addPeople(
+      householdId: 'hh-default',
+      names: ['Myrat kaka', '  Aman aga  ', '', '   ', 'Myrat kaka'],
+    );
+    expect(count, 2);
+    final people = await dao.watchPeople('hh-default').first;
+    expect(people.map((p) => p.fullName).toSet(), {'Myrat kaka', 'Aman aga'});
+  });
 }

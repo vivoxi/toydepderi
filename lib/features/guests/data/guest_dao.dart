@@ -42,6 +42,40 @@ class GuestDao {
     return id;
   }
 
+  /// Bulk-adds people from a list of names: trims each, skips blanks, and
+  /// de-duplicates (case-insensitively) within the batch. Returns the count
+  /// inserted.
+  Future<int> addPeople({
+    required String householdId,
+    required List<String> names,
+  }) async {
+    final seen = <String>{};
+    final toInsert = <String>[];
+    for (final raw in names) {
+      final name = raw.trim();
+      if (name.isEmpty) continue;
+      if (!seen.add(name.toLowerCase())) continue;
+      toInsert.add(name);
+    }
+    if (toInsert.isEmpty) return 0;
+    final now = DateTime.now();
+    await _db.batch((b) {
+      for (final name in toInsert) {
+        b.insert(
+          _db.people,
+          PeopleCompanion.insert(
+            id: _uuid.v4(),
+            householdId: householdId,
+            fullName: name,
+            createdAt: now,
+            updatedAt: now,
+          ),
+        );
+      }
+    });
+    return toInsert.length;
+  }
+
   /// Invites the person to the event if not already invited, or removes the
   /// invitation if they were — the matrix cell toggle.
   Future<void> toggleInvitation({

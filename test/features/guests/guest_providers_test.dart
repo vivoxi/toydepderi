@@ -71,4 +71,25 @@ void main() {
       expect(invitedKeys, isNot(contains(toggledKey)));
     });
   });
+
+  group('invitationPartySizesProvider', () {
+    test('maps each invitation key to its party size', () async {
+      final toy = await container.read(activeToyProvider.future);
+      expect(toy?.id, 'toy-default');
+      await container.read(toyEventsProvider.future);
+
+      final guests = container.read(guestDaoProvider);
+      final personId = await guests.addPerson(
+        householdId: toy!.householdId,
+        fullName: 'Aman aga maşgalasy',
+      );
+      await guests.toggleInvitation(eventId: 'evt-nika', personId: personId);
+      await guests.setPartySize(
+          eventId: 'evt-nika', personId: personId, partySize: 6);
+
+      final sizes =
+          await container.read(invitationPartySizesProvider.future);
+      expect(sizes['evt-nika|$personId'], 6);
+    });
+  });
 }
