@@ -1,7 +1,18 @@
+import 'package:intl/intl.dart';
+
 extension MoneyCents on int {
   int get asCents => this;
 
   double toDisplayAmount() => this / 100.0;
+}
+
+final _moneyFormat = NumberFormat('#,##0.##');
+
+/// Formats minor units + currency for display, e.g. 500000 / 'TMT' →
+/// "5,000 manat". Currency is 'TMT' (manat) or 'USD'.
+String formatMoney(int cents, [String currency = 'TMT']) {
+  final unit = currency == 'USD' ? 'USD' : 'manat';
+  return '${_moneyFormat.format(cents / 100)} $unit';
 }
 
 /// Parses a user-entered money string into integer cents.

@@ -1,15 +1,7 @@
-import 'package:intl/intl.dart';
+import 'package:toy_depderi/core/utils/money.dart';
 import 'package:toy_depderi/features/gifts/data/gift_dao.dart';
 
-final _money = NumberFormat('#,##0.##');
-
-/// Formats a minor-unit amount with its currency, e.g. 500000 / 'TMT' →
-/// "5,000 manat".
-String formatMoney(int minorUnits, String currency) {
-  final whole = minorUnits / 100;
-  final unit = currency == 'USD' ? 'USD' : 'manat';
-  return '${_money.format(whole)} $unit';
-}
+export 'package:toy_depderi/core/utils/money.dart' show formatMoney;
 
 /// One-line "cash · item · item" summary of a gift, e.g.
 /// "5,000 manat · haly · 1 janly". Empty string if the gift has nothing.
