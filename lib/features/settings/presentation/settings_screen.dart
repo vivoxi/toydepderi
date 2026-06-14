@@ -99,40 +99,6 @@ class SettingsScreen extends ConsumerWidget {
                     ],
                   ),
                 ),
-                const _Divider(),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              l10n.defaultRate,
-                              style: AppTextStyles.bodyStrong,
-                            ),
-                            const SizedBox(height: 2),
-                            const Text(
-                              '1 USD =',
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w500,
-                                color: AppColors.text3,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      _RateChip(
-                        rate: settings.defaultRate,
-                        onChanged: (v) => ref
-                            .read(settingsProvider.notifier)
-                            .setDefaultRate(v),
-                      ),
-                    ],
-                  ),
-                ),
               ],
             ),
             const SizedBox(height: 20),
@@ -160,24 +126,6 @@ class SettingsScreen extends ConsumerWidget {
                   selected: settings.language == 'ru',
                   onTap: () =>
                       ref.read(settingsProvider.notifier).setLanguage('ru'),
-                ),
-              ],
-            ),
-            const SizedBox(height: 20),
-
-            // ── Expenses ──
-            _SectionHeader(l10n.expenses),
-            const SizedBox(height: 8),
-            _CardGroup(
-              children: [
-                _ToggleRow(
-                  icon: Icons.receipt_long_rounded,
-                  iconVariant: HspIconBoxVariant.negative,
-                  label: l10n.expenseTracking,
-                  subtitle: l10n.expenseTrackingDesc,
-                  value: settings.expensesEnabled,
-                  onChanged: (v) =>
-                      ref.read(settingsProvider.notifier).setExpensesEnabled(v),
                 ),
               ],
             ),
@@ -232,31 +180,6 @@ class SettingsScreen extends ConsumerWidget {
                     ),
                   ),
                 ],
-              ],
-            ),
-            const SizedBox(height: 20),
-
-            // ── Data ──
-            _SectionHeader(l10n.autoApplyCredit),
-            const SizedBox(height: 8),
-            _CardGroup(
-              children: [
-                _ToggleRow(
-                  icon: Icons.auto_fix_high_outlined,
-                  iconVariant: HspIconBoxVariant.warning,
-                  label: l10n.autoApplyCredit,
-                  subtitle: l10n.autoApplyCreditDesc,
-                  value: settings.autoApplyCreditBalance,
-                  onChanged: (v) =>
-                      ref.read(settingsProvider.notifier).setAutoApplyCredit(v),
-                ),
-                const _Divider(),
-                _NavRow(
-                  icon: Icons.delete_outline_rounded,
-                  iconVariant: HspIconBoxVariant.negative,
-                  label: l10n.recycleBin,
-                  onTap: () => context.push('/app/recycle-bin'),
-                ),
               ],
             ),
             const SizedBox(height: 20),
@@ -852,90 +775,6 @@ class _RadioDot extends StatelessWidget {
         color: selected ? AppColors.primary : Colors.transparent,
         border:
             selected ? null : Border.all(color: AppColors.divider, width: 2),
-      ),
-    );
-  }
-}
-
-// ── Rate chip ───────────────────────────────────────────────────────────────
-
-class _RateChip extends StatefulWidget {
-  final double rate;
-  final ValueChanged<double> onChanged;
-  const _RateChip({required this.rate, required this.onChanged});
-
-  @override
-  State<_RateChip> createState() => _RateChipState();
-}
-
-class _RateChipState extends State<_RateChip> {
-  late final TextEditingController _ctrl;
-
-  @override
-  void initState() {
-    super.initState();
-    _ctrl = TextEditingController(text: widget.rate.toString());
-  }
-
-  @override
-  void didUpdateWidget(_RateChip old) {
-    super.didUpdateWidget(old);
-    if (old.rate != widget.rate && _ctrl.text != widget.rate.toString()) {
-      _ctrl.text = widget.rate.toString();
-    }
-  }
-
-  @override
-  void dispose() {
-    _ctrl.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      decoration: BoxDecoration(
-        color: AppColors.surfaceSoft,
-        borderRadius: BorderRadius.circular(14),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          SizedBox(
-            width: 60,
-            child: TextField(
-              controller: _ctrl,
-              keyboardType:
-                  const TextInputType.numberWithOptions(decimal: true),
-              textAlign: TextAlign.end,
-              style: const TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.w700,
-                color: AppColors.text,
-                fontFeatures: [FontFeature.tabularFigures()],
-              ),
-              decoration: const InputDecoration(
-                isDense: true,
-                border: InputBorder.none,
-                contentPadding: EdgeInsets.zero,
-              ),
-              onSubmitted: (v) {
-                final parsed = double.tryParse(v);
-                if (parsed != null && parsed > 0) widget.onChanged(parsed);
-              },
-            ),
-          ),
-          const SizedBox(width: 4),
-          const Text(
-            'TMT',
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w500,
-              color: AppColors.text3,
-            ),
-          ),
-        ],
       ),
     );
   }
