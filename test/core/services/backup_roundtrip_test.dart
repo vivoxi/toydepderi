@@ -75,6 +75,9 @@ void main() {
             paidDate: now,
             createdAt: now,
           ));
+      await (sourceDb.update(sourceDb.toys)
+            ..where((t) => t.id.equals('toy-default')))
+          .write(const ToysCompanion(celebrationKind: Value('sunnet')));
 
       final sourceService = BackupService(sourceDb, appVersion: 'test');
       backupJson = await sourceService.buildJsonString();
@@ -124,6 +127,12 @@ void main() {
     expect(payment.id, 'loan-payment-roundtrip');
     expect(payment.loanId, 'loan-roundtrip');
     expect(payment.amount, 250000);
+
+    final restoredToy = (await (importedDb.select(importedDb.toys)
+              ..where((t) => t.id.equals('toy-default')))
+            .get())
+        .single;
+    expect(restoredToy.celebrationKind, 'sunnet');
 
     final tamperedChecksum = jsonDecode(backupJson) as Map<String, dynamic>;
     tamperedChecksum['checksum_sha256'] = 'tampered';

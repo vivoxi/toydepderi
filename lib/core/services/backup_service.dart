@@ -61,7 +61,7 @@ class BackupService {
   final Future<String> Function() _loadAppVersion;
   final Future<Directory> Function() _loadTemporaryDirectory;
 
-  static const kBackupSchemaVersion = 1;
+  static const kBackupSchemaVersion = 2;
 
   BackupService(
     this._db, {
@@ -318,6 +318,7 @@ class BackupService {
         'start_date': _iso(r.startDate),
         'end_date': _iso(r.endDate),
         'is_active': r.isActive,
+        'celebration_kind': r.celebrationKind,
         'created_at': _iso(r.createdAt),
         'updated_at': _iso(r.updatedAt),
       };
@@ -483,6 +484,7 @@ class BackupService {
         startDate: Value(_parseDate(m['start_date'])),
         endDate: Value(_parseDate(m['end_date'])),
         isActive: Value((m['is_active'] as bool?) ?? true),
+        celebrationKind: Value(m['celebration_kind'] as String?),
         createdAt: Value(_requireDate(m['created_at'])),
         updatedAt: Value(_requireDate(m['updated_at'])),
       );
