@@ -161,6 +161,46 @@ void main() {
       expect(result, equals('/onboarding'),
           reason: 'Onboarding gate takes precedence; license is just a normal screen');
     });
+
+    test('Unconfigured toý redirects to setup after auth + onboarding', () {
+      final result = resolveRedirect(
+        isAuthenticated: true,
+        onboardingSeen: true,
+        celebrationConfigured: false,
+        location: '/app/home',
+      );
+      expect(result, equals('/setup'));
+    });
+
+    test('No redirect when already on the setup screen and unconfigured', () {
+      final result = resolveRedirect(
+        isAuthenticated: true,
+        onboardingSeen: true,
+        celebrationConfigured: false,
+        location: '/setup',
+      );
+      expect(result, isNull);
+    });
+
+    test('Configured toý on setup screen redirects home', () {
+      final result = resolveRedirect(
+        isAuthenticated: true,
+        onboardingSeen: true,
+        celebrationConfigured: true,
+        location: '/setup',
+      );
+      expect(result, equals('/app/home'));
+    });
+
+    test('PIN gate still precedes the setup gate', () {
+      final result = resolveRedirect(
+        isAuthenticated: false,
+        onboardingSeen: true,
+        celebrationConfigured: false,
+        location: '/app/home',
+      );
+      expect(result, equals('/pin'));
+    });
   });
 
   group('navIndexForLocation', () {

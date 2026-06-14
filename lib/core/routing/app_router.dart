@@ -16,6 +16,8 @@ import 'package:toy_depderi/features/license/presentation/license_screen.dart';
 import 'package:toy_depderi/features/onboarding/presentation/onboarding_provider.dart';
 import 'package:toy_depderi/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:toy_depderi/features/settings/presentation/settings_screen.dart';
+import 'package:toy_depderi/features/setup/presentation/setup_screen.dart';
+import 'package:toy_depderi/features/toy/presentation/toy_providers.dart';
 import 'package:toy_depderi/features/toy/presentation/toy_screen.dart';
 import 'package:toy_depderi/features/splash/presentation/splash_screen.dart';
 
@@ -24,6 +26,7 @@ class _RouterRefreshNotifier extends ChangeNotifier {
     ref.listen<bool>(pinProvider, (_, __) => notifyListeners());
     ref.listen<bool>(onboardingSeenProvider, (_, __) => notifyListeners());
     ref.listen<Entitlement>(entitlementProvider, (_, __) => notifyListeners());
+    ref.listen(activeToyProvider, (_, __) => notifyListeners());
   }
 }
 
@@ -42,11 +45,13 @@ String? resolveRedirect({
   required bool isAuthenticated,
   required bool onboardingSeen,
   required String location,
+  bool celebrationConfigured = true,
 }) {
   final isOnLicense = location == '/license';
   final isOnPin = location == '/pin';
   final isOnSplash = location == '/';
   final isOnOnboarding = location == '/onboarding';
+  final isOnSetup = location == '/setup';
 
   if (!onboardingSeen && !isOnOnboarding && !isOnSplash) {
     return '/onboarding';
@@ -62,6 +67,21 @@ String? resolveRedirect({
   }
 
   if (isAuthenticated && onboardingSeen && (isOnPin || isOnOnboarding)) {
+    return '/app/home';
+  }
+
+  // Celebration setup gate: an authenticated, onboarded user whose active toý
+  // has no celebrationKind must pick one before using the app.
+  if (isAuthenticated &&
+      onboardingSeen &&
+      !celebrationConfigured &&
+      !isOnSetup &&
+      !isOnSplash &&
+      !isOnLicense) {
+    return '/setup';
+  }
+
+  if (isAuthenticated && onboardingSeen && celebrationConfigured && isOnSetup) {
     return '/app/home';
   }
 
@@ -213,10 +233,16 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     redirect: (context, state) {
       final isAuthenticated = ref.read(pinProvider);
       final onboardingSeen = ref.read(onboardingSeenProvider);
+      final toyAsync = ref.read(activeToyProvider);
+      // While the toý is still loading, treat as configured so we don't bounce
+      // to /setup prematurely; the refresh listener re-runs this once it loads.
+      final celebrationConfigured =
+          toyAsync.hasValue ? toyAsync.value?.celebrationKind != null : true;
 
       return resolveRedirect(
         isAuthenticated: isAuthenticated,
         onboardingSeen: onboardingSeen,
+        celebrationConfigured: celebrationConfigured,
         location: state.matchedLocation,
       );
     },
@@ -226,6 +252,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
           path: '/onboarding', builder: (_, __) => const OnboardingScreen()),
       GoRoute(path: '/pin', builder: (_, __) => const PinScreen()),
+      GoRoute(path: '/setup', builder: (_, __) => const SetupScreen()),
       GoRoute(path: '/guide', builder: (_, __) => const GuideScreen()),
       ShellRoute(
         builder: (context, state, child) => _MainShell(child: child),
