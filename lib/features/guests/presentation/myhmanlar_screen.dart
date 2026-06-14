@@ -24,7 +24,8 @@ class _MyhmanlarScreenState extends ConsumerState<MyhmanlarScreen> {
   Widget build(BuildContext context) {
     final events = ref.watch(toyEventsProvider).valueOrNull ?? const [];
     final people = ref.watch(peopleProvider).valueOrNull ?? const [];
-    final invited = ref.watch(invitedKeysProvider).valueOrNull ?? const {};
+    final sizes = ref.watch(invitationPartySizesProvider).valueOrNull ??
+        const <String, int>{};
 
     final q = _query.trim().toLowerCase();
     final filtered = q.isEmpty
@@ -47,9 +48,21 @@ class _MyhmanlarScreenState extends ConsumerState<MyhmanlarScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Padding(
-              padding: EdgeInsets.fromLTRB(16, 16, 16, 8),
-              child: Text('Myhmanlar', style: AppTextStyles.title),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+              child: Row(
+                children: [
+                  const Text('Myhmanlar', style: AppTextStyles.title),
+                  const Spacer(),
+                  TextButton.icon(
+                    onPressed: _bulkAddPeople,
+                    icon: const Icon(Icons.playlist_add_rounded, size: 20),
+                    label: const Text('Birbada goş'),
+                    style: TextButton.styleFrom(
+                        foregroundColor: AppColors.primary),
+                  ),
+                ],
+              ),
             ),
 
             // Per-event headcount chips
@@ -104,12 +117,14 @@ class _MyhmanlarScreenState extends ConsumerState<MyhmanlarScreen> {
                       itemBuilder: (_, i) => _PersonRow(
                         person: filtered[i],
                         events: events,
-                        invited: invited,
+                        sizes: sizes,
                         cellWidth: _cellWidth,
                         onToggle: (eventId) => ref
                             .read(guestDaoProvider)
                             .toggleInvitation(
                                 eventId: eventId, personId: filtered[i].id),
+                        onLongPress: (eventId) =>
+                            _editPartySize(eventId, filtered[i].id),
                       ),
                     ),
             ),
@@ -165,6 +180,146 @@ class _MyhmanlarScreenState extends ConsumerState<MyhmanlarScreen> {
                 : relationCtrl.text.trim(),
           );
     }
+  }
+
+  /// Long-press on a matrix cell: ensure the person is invited, then let the
+  /// user set how many attend that event.
+  Future<void> _editPartySize(String eventId, String personId) async {
+    final key = '$eventId|$personId';
+    final dao = ref.read(guestDaoProvider);
+    var current = (ref.read(invitationPartySizesProvider).valueOrNull ??
+        const <String, int>{})[key];
+    if (current == null) {
+      await dao.toggleInvitation(eventId: eventId, personId: personId);
+      current = 1;
+    }
+    if (!mounted) return;
+    final result = await showModalBottomSheet<int>(
+      context: context,
+      backgroundColor: AppColors.surface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (_) => _PartySizeSheet(initial: current!),
+    );
+    if (result != null && result >= 1) {
+      await dao.setPartySize(
+          eventId: eventId, personId: personId, partySize: result);
+    }
+  }
+
+  Future<void> _bulkAddPeople() async {
+    final toy = ref.read(activeToyProvider).valueOrNull;
+    if (toy == null) return;
+    final messenger = ScaffoldMessenger.of(context);
+    final ctrl = TextEditingController();
+    final names = await showModalBottomSheet<List<String>>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: AppColors.surface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (ctx) {
+        final bottom = MediaQuery.of(ctx).viewInsets.bottom;
+        return Padding(
+          padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + bottom),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text('Birbada adam goş', style: AppTextStyles.bodyStrong),
+              const SizedBox(height: 4),
+              const Text('Her setirde bir at ýazyň.',
+                  style: TextStyle(fontSize: 12, color: AppColors.text3)),
+              const SizedBox(height: 12),
+              TextField(
+                controller: ctrl,
+                autofocus: true,
+                minLines: 4,
+                maxLines: 8,
+                textCapitalization: TextCapitalization.words,
+                decoration: const InputDecoration(
+                  hintText: 'Myrat kaka\nAman aga\n…',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 16),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton(
+                  onPressed: () => Navigator.pop(ctx, ctrl.text.split('\n')),
+                  child: const Text('Goş'),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+    if (names == null) return;
+    final added = await ref
+        .read(guestDaoProvider)
+        .addPeople(householdId: toy.householdId, names: names);
+    if (added > 0) {
+      messenger.showSnackBar(SnackBar(content: Text('$added adam goşuldy')));
+    }
+  }
+}
+
+class _PartySizeSheet extends StatefulWidget {
+  final int initial;
+  const _PartySizeSheet({required this.initial});
+
+  @override
+  State<_PartySizeSheet> createState() => _PartySizeSheetState();
+}
+
+class _PartySizeSheetState extends State<_PartySizeSheet> {
+  late int _size = widget.initial;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Text('Näçe adam?', style: AppTextStyles.bodyStrong),
+          const SizedBox(height: 16),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              IconButton(
+                onPressed: _size > 1 ? () => setState(() => _size--) : null,
+                icon: const Icon(Icons.remove_circle_outline, size: 32),
+                color: AppColors.primary,
+              ),
+              SizedBox(
+                width: 64,
+                child: Text('$_size',
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                        fontSize: 28, fontWeight: FontWeight.w700)),
+              ),
+              IconButton(
+                onPressed: () => setState(() => _size++),
+                icon: const Icon(Icons.add_circle_outline, size: 32),
+                color: AppColors.primary,
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton(
+              onPressed: () => Navigator.pop(context, _size),
+              child: const Text('Sakla'),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }
 
@@ -239,16 +394,18 @@ class _ColumnHeader extends StatelessWidget {
 class _PersonRow extends StatelessWidget {
   final PersonRow person;
   final List<EventWithHeadcount> events;
-  final Set<String> invited;
+  final Map<String, int> sizes;
   final double cellWidth;
   final void Function(String eventId) onToggle;
+  final void Function(String eventId) onLongPress;
 
   const _PersonRow({
     required this.person,
     required this.events,
-    required this.invited,
+    required this.sizes,
     required this.cellWidth,
     required this.onToggle,
+    required this.onLongPress,
   });
 
   @override
@@ -274,24 +431,63 @@ class _PersonRow extends StatelessWidget {
             ),
           ),
           for (final e in events)
-            SizedBox(
+            _Cell(
               width: cellWidth,
-              child: IconButton(
-                padding: EdgeInsets.zero,
-                visualDensity: VisualDensity.compact,
-                onPressed: () => onToggle(e.event.id),
-                icon: Icon(
-                  invited.contains('${e.event.id}|${person.id}')
-                      ? Icons.check_circle_rounded
-                      : Icons.circle_outlined,
-                  size: 22,
-                  color: invited.contains('${e.event.id}|${person.id}')
-                      ? AppColors.primary
-                      : AppColors.divider,
-                ),
-              ),
+              size: sizes['${e.event.id}|${person.id}'],
+              onTap: () => onToggle(e.event.id),
+              onLongPress: () => onLongPress(e.event.id),
             ),
         ],
+      ),
+    );
+  }
+}
+
+/// One matrix cell: tap to invite/uninvite, long-press to set party size.
+/// `size` is null when not invited; the count badge shows when size > 1.
+class _Cell extends StatelessWidget {
+  final double width;
+  final int? size;
+  final VoidCallback onTap;
+  final VoidCallback onLongPress;
+
+  const _Cell({
+    required this.width,
+    required this.size,
+    required this.onTap,
+    required this.onLongPress,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final Widget mark;
+    if (size == null) {
+      mark = const Icon(Icons.circle_outlined,
+          size: 22, color: AppColors.divider);
+    } else if (size == 1) {
+      mark = const Icon(Icons.check_circle_rounded,
+          size: 22, color: AppColors.primary);
+    } else {
+      mark = Container(
+        width: 22,
+        height: 22,
+        alignment: Alignment.center,
+        decoration: const BoxDecoration(
+          color: AppColors.primary,
+          shape: BoxShape.circle,
+        ),
+        child: Text('$size',
+            style: const TextStyle(
+                fontSize: 11, fontWeight: FontWeight.w700, color: Colors.white)),
+      );
+    }
+    return SizedBox(
+      width: width,
+      height: 40,
+      child: InkWell(
+        onTap: onTap,
+        onLongPress: onLongPress,
+        child: Center(child: mark),
       ),
     );
   }
