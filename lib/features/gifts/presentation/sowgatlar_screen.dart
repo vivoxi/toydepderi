@@ -4,7 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:toy_depderi/core/theme/app_colors.dart';
 import 'package:toy_depderi/core/theme/app_text_styles.dart';
 import 'package:toy_depderi/features/gifts/data/gift_dao.dart';
-import 'package:toy_depderi/features/gifts/presentation/add_gift_sheet.dart';
+import 'package:toy_depderi/features/gifts/presentation/batch_gift_screen.dart';
 import 'package:toy_depderi/features/gifts/presentation/gift_format.dart';
 import 'package:toy_depderi/features/gifts/presentation/gift_providers.dart';
 import 'package:toy_depderi/features/gifts/presentation/person_gifts_screen.dart';
@@ -108,15 +108,9 @@ class _SowgatlarScreenState extends ConsumerState<SowgatlarScreen> {
   }
 
   void _addGift(String direction) {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: AppColors.surface,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      builder: (_) => AddGiftSheet(direction: direction),
-    );
+    Navigator.of(context).push(MaterialPageRoute(
+      builder: (_) => BatchGiftScreen(initialDirection: direction),
+    ));
   }
 
   void _openPerson(GiftWithDetails g) {
