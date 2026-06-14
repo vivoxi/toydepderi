@@ -1,0 +1,1 @@
+enum PaymentDirection { received, sent }

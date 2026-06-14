@@ -1,0 +1,757 @@
+{
+  "@@locale": "ru",
+  "appName": "Toý depderi",
+  "dashboardTitle": "Главная",
+  "navDashboard": "Главная",
+  "navTransactions": "Операции",
+  "navContacts": "Контакты",
+  "navSettings": "Настройки",
+  "navHasaplar": "Книга",
+  "navNotes": "Заметки",
+  "addSheetTitle": "Что добавить?",
+  "addSheetOpen": "Добавить",
+  "addSheetGroupPeople": "Долги",
+  "addSheetGroupCash": "Касса",
+  "addSheetTolegSubtitle": "Деньги по долгу — получил или отдал",
+  "addSheetExpenseSubtitle": "Аренда, топливо…",
+  "addCashInSubtitle": "Продажа, взнос",
+  "addCashOutSubtitle": "Только изъятие из кассы",
+  "addSheetKassaTolegSubtitle": "Наличный платёж",
+  "kassaAdd": "Добавить",
+  "kassaKindPaymentIn": "Платёж получен",
+  "kassaKindPaymentOut": "Платёж выдан",
+  "kassaKindSale": "Наличная сделка",
+  "kassaRowCashBuy": "Покупка за наличные",
+  "dueCashLentLabel": "Деньги выданы в долг",
+  "dueCashBorrowedLabel": "Деньги взяты в долг",
+  "adjustmentInLabel": "Положил деньги",
+  "adjustmentOutLabel": "Взял деньги",
+  "kassaCountAction": "Пересчитал кассу",
+  "kassaCountPrompt": "Сколько денег в кассе?",
+  "kassaCountNote": "Корректировка по пересчёту",
+  "kassaSetupPrompt": "Сколько сейчас денег в кассе?",
+  "kassaSetupStart": "Начать",
+  "kassaLockedBackfill": "Наличные операции уже записываются — при переходе на Pro история кассы будет готова.",
+  "settlementLater": "Заплатит позже",
+  "settlementNow": "Оплатил сразу",
+  "settlementQuestion": "Оплата?",
+  "quickNoteSection": "Быстрая заметка — оформите позже",
+  "voiceNoteTile": "Голосовая заметка",
+  "textNoteTile": "Текстовая заметка",
+  "actionMoneyIn": "Получил деньги",
+  "actionMoneyOut": "Отдал деньги",
+  "actionGoodsOut": "Отдал товар",
+  "actionGoodsIn": "Получил товар",
+  "actionContactPresent": "С контактом",
+  "actionContactPresentSubtitle": "Продажи и покупки в долг или за наличные, оплата долгов",
+  "actionContactAbsent": "Без контакта",
+  "actionContactAbsentSubtitle": "Товары за наличные, расходы и операции с кассой",
+  "actionWhoTitle": "С кем?",
+  "actionNoPerson": "Без человека",
+  "actionIntentTitle": "Что произошло?",
+  "operationCreditSale": "Продал товар в долг",
+  "operationCashSale": "Продал за наличные",
+  "operationCashGoodsSale": "Продал товар за наличные",
+  "operationCreditPurchase": "Купил товар в долг",
+  "operationCashPurchase": "Купил за наличные",
+  "operationCashGoodsPurchase": "Купил товар за наличные",
+  "operationReceivablePayment": "Получил оплату по долгу",
+  "operationPayablePayment": "Оплатил свой долг",
+  "operationLoanGiven": "Дал деньги в долг",
+  "operationLoanReceived": "Взял деньги в долг",
+  "repaymentActions": "Уменьшить долг",
+  "operationCashDeposit": "Внёс деньги в кассу",
+  "operationCashWithdrawal": "Взял деньги из кассы",
+  "intentNewDebt": "Долг увеличится",
+  "intentDebtPayment": "Долг уменьшится",
+  "intentPaidNow": "Долг не изменится",
+  "intentIPaidNow": "Я оплатил сразу",
+  "intentExpense": "Расход",
+  "intentCashAdjustment": "Корректировка кассы",
+  "intentCashDeposit": "Взнос в кассу",
+  "intentNewDebtSubtitle": "Появится новый долг",
+  "intentDebtPaymentSubtitle": "Старый долг уменьшится",
+  "intentPaidNowSubtitle": "Долга не будет, касса изменится",
+  "intentExpenseSubtitle": "Расход без контакта",
+  "intentCashAdjustmentSubtitle": "Изменится только касса",
+  "kassaMoneyIncreases": "Денег в кассе станет больше",
+  "kassaMoneyDecreases": "Денег в кассе станет меньше",
+  "kassaMoneyUnchanged": "Деньги в кассе не изменятся",
+  "previewOwesMe": "Мне должны {amount}",
+  "@previewOwesMe": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "previewIOwe": "Я должен {amount}",
+  "@previewIOwe": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "previewBalanced": "Баланс ноль",
+  "actionSaved": "Сохранено",
+  "textNoteHint": "Введите заметку…",
+  "noteSavedToast": "Заметка сохранена",
+  "noteSavedView": "Открыть",
+  "hasaplarTabDebts": "Долги",
+  "quickNoteCardCaption": "Попадёт на страницу заметок",
+  "totalReceivable": "К получению",
+  "totalPayable": "К оплате",
+  "total": "Итого",
+  "expensesThisMonth": "Расходы (этот месяц)",
+  "overdue": "Просрочено",
+  "overdueCount": "{count} просроченных",
+  "@overdueCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "entries": "Записи",
+  "payments": "Платежи",
+  "expenses": "Расходы",
+  "addEntry": "Добавить запись",
+  "addPayment": "Добавить платёж",
+  "addContact": "Добавить контакт",
+  "save": "Сохранить",
+  "cancel": "Отмена",
+  "confirm": "Подтвердить",
+  "delete": "Удалить",
+  "edit": "Редактировать",
+  "amount": "Сумма",
+  "currency": "Валюта",
+  "rate": "Курс",
+  "dueDate": "Срок",
+  "entryDate": "Дата",
+  "note": "Примечание",
+  "attachments": "Вложения",
+  "attachPhoto": "Добавить фото",
+  "attachDocument": "Добавить документ",
+  "camera": "Камера",
+  "gallery": "Галерея",
+  "attachmentTooLarge": "Размер файла не должен превышать 25 МБ",
+  "attachmentFailed": "Не удалось добавить вложение",
+  "receivable": "Мне должны",
+  "payable": "Я должен",
+  "customer": "Клиент",
+  "supplier": "Поставщик",
+  "both": "Оба",
+  "cash": "Наличные",
+  "bank": "Банк",
+  "mixed": "Смешанный",
+  "statusOpen": "Открыто",
+  "statusPartial": "Частично",
+  "remainingLabel": "Остаток",
+  "statusClosed": "Закрыто",
+  "statusOverpaid": "Переплачено",
+  "creditBalance": "Остаток кредита",
+  "overpaymentCreated": "Переплата: остаток {amount} {currency}",
+  "@overpaymentCreated": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "licenseCode": "Код лицензии",
+  "voiceEntry": "Голосовой ввод",
+  "recordAudio": "Запись звука",
+  "parseVoice": "Распознать",
+  "voicePreview": "Просмотр результата",
+  "voiceConfirm": "Подтвердить и сохранить",
+  "noInternet": "Нет интернета. Голосовой ввод недоступен.",
+  "pinSetup": "Задайте PIN-код",
+  "pinEnter": "Введите PIN-код",
+  "pinIncorrect": "Неверный PIN-код",
+  "cloudBackup": "Облачное резервное копирование",
+  "exportJson": "Резервная копия (JSON)",
+  "importJson": "Восстановить (JSON)",
+  "emptyContacts": "Нет контактов. Добавьте новый.",
+  "emptyEntries": "Пока нет долгов. Нажмите «+», чтобы добавить.",
+  "emptyPayments": "Нет платежей.",
+  "quickActions": "Быстрые операции",
+  "favoriteContacts": "Избранные контакты",
+  "recentTransactions": "Последние операции",
+  "contact": "Контакт",
+  "selectContact": "Выберите контакт",
+  "entryType": "Тип записи",
+  "settlementType": "Способ расчёта",
+  "advancedOptions": "Дополнительно",
+  "kassa": "Касса",
+  "kassaBalance": "Остаток в кассе",
+  "cashIn": "Приход",
+  "cashOut": "Расход",
+  "openingCashBalance": "Начальный остаток",
+  "addCashIn": "Приход",
+  "addCashOut": "Изъять наличные",
+  "kassaEmpty": "Нет движения наличных. Наличные платежи и расходы появятся здесь.",
+  "kassaShowLabel": "Показывать кассу",
+  "upgradeKassa": "Касса — функция Pro",
+  "due": "По сроку",
+  "settlementCash": "Наличная сделка",
+  "settlementHint": "Наличная сделка — закрывается сразу, идёт в кассу. По сроку — остаётся открытым долгом.",
+  "fieldRequired": "Обязательное поле",
+  "amountMustBePositive": "Сумма должна быть больше нуля",
+  "rateMustBePositive": "Курс должен быть больше нуля",
+  "applyCreditTitle": "Есть остаток кредита",
+  "applyCreditBody": "У этого контакта есть открытый остаток кредита. Применить к новой записи?",
+  "editEntry": "Редактировать запись",
+  "selectDate": "Выберите дату",
+  "received": "Получено",
+  "sent": "Отправлено",
+  "paymentDirection": "Направление платежа",
+  "paymentDate": "Дата платежа",
+  "paymentMethod": "Способ платежа",
+  "methodGoods": "Товаром",
+  "methodForgiven": "Прощено",
+  "settleOtherWay": "Закрыть долг другим способом",
+  "paymentKassaNoChange": "Касса не изменится",
+  "paymentKassaCashInHint": "Полученный наличный платёж увеличит кассу",
+  "paymentKassaCashOutHint": "Выданный наличный платёж уменьшит кассу",
+  "paymentKassaBankHint": "Банковский платёж не изменит кассу",
+  "paymentKassaMixedHint": "Смешанный платёж сейчас считается кассовым",
+  "allocationPreview": "Предварительный просмотр распределения",
+  "paymentReceivedTitle": "Платёж получен",
+  "paymentSentTitle": "Платёж отправлен",
+  "allocationApplied": "РАСПРЕДЕЛЕНО",
+  "allocationCovered": "Погашено",
+  "allocationEntryNumber": "Запись №{number}",
+  "@allocationEntryNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "back": "Назад",
+  "confirmAndSave": "Подтвердить и сохранить",
+  "overpaymentTitle": "Переплата",
+  "overpaymentCreditMessage": "{amount} будет сохранено как переплата",
+  "@overpaymentCreditMessage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "willBeClosed": "Будет закрыто",
+  "willBePartial": "Будет частично погашено",
+  "paymentSaved": "Платёж сохранён",
+  "editPayment": "Редактировать платёж",
+  "noOpenEntries": "Нет открытых записей",
+  "search": "Поиск",
+  "all": "Все",
+  "editContact": "Редактировать контакт",
+  "phone": "Телефон",
+  "favorite": "Избранное",
+  "exportStatement": "Экспорт выписки (PDF)",
+  "contactDeleted": "Контакт удалён",
+  "deleteContactTitle": "Удалить контакт",
+  "deleteContactQuestion": "Удалить этот контакт?",
+  "undo": "Отменить",
+  "contactType": "Тип контакта",
+  "enterPin": "Введите PIN",
+  "wrongPin": "Неверный PIN",
+  "pinLocked": "PIN заблокирован — подождите 30 с",
+  "pinAttemptsRemaining": "Осталось попыток: {count}",
+  "@pinAttemptsRemaining": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settings": "Настройки",
+  "displayCurrency": "Отображаемая валюта",
+  "defaultCurrency": "Валюта по умолчанию",
+  "defaultRate": "Курс по умолчанию",
+  "language": "Язык",
+  "turkmen": "Туркменский",
+  "russian": "Русский",
+  "pinSection": "PIN",
+  "enablePin": "Включить PIN",
+  "changePin": "Изменить PIN",
+  "setPinTitle": "Установите PIN",
+  "confirmPinTitle": "Подтвердите PIN",
+  "pinMismatch": "PIN не совпадают, попробуйте снова",
+  "pinSet": "PIN установлен",
+  "expenseTracking": "Учёт расходов",
+  "expenseTrackingDesc": "Включить/выключить отслеживание расходов",
+  "autoApplyCredit": "Автоматически применять кредитный баланс",
+  "licenseSection": "Лицензия",
+  "licenseExpires": "Действует до: {date}",
+  "@licenseExpires": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "licenseNoExpiry": "Бессрочно",
+  "manualEntryEnabled": "Ручной ввод: включён",
+  "voiceEntryEnabled": "Голосовой ввод: включён",
+  "backupSection": "Резервное копирование",
+  "backupNow": "Создать резервную копию",
+  "exportSection": "Экспорт",
+  "excelFile": "Файл Excel",
+  "jsonBackupSubtitle": "Резервная копия JSON",
+  "backupCreateAction": "Создать",
+  "startFreeTrial": "Начать бесплатный период",
+  "startFreeTrialDesc": "Активировать 30-дневный Pro-период",
+  "trialActivatedMessage": "Пробный период активирован",
+  "trialActivationFailed": "Не удалось активировать пробный период. Повторите позже.",
+  "restoreFromFile": "Восстановить из файла",
+  "confirmFileRestoreTitle": "Восстановить из файла?",
+  "confirmCloudRestoreTitle": "Восстановить из облака?",
+  "confirmRestoreBody": "Все текущие данные будут заменены данными из резервной копии.",
+  "restoreReplacesCurrentData": "Текущие данные будут заменены",
+  "fileRestoreSuccess": "Резервная копия восстановлена",
+  "restorePreviewTitle": "Просмотр резервной копии",
+  "restoreBackupDate": "Дата копии",
+  "restoreAppVersion": "Версия приложения",
+  "restoreSchemaVersion": "Версия схемы",
+  "restoreBackupTooNew": "Эта копия от более новой версии — открыть нельзя.",
+  "restoreBackupInvalid": "Файл резервной копии повреждён или неверен.",
+  "cloudBackupSection": "Облачное резервное копирование",
+  "cloudAccount": "Облачный аккаунт",
+  "signIn": "Войти",
+  "signOut": "Выйти",
+  "emailHint": "Эл. почта",
+  "passwordHint": "Пароль",
+  "signingIn": "Вход…",
+  "signInFailed": "Ошибка входа: {error}",
+  "@signInFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "signedInAs": "Вы вошли как: {email}",
+  "@signedInAs": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneHint": "Телефон или эл. почта",
+  "createAccountToggle": "Нет аккаунта? Создайте",
+  "haveAccountToggle": "Уже есть аккаунт? Войдите",
+  "createAccountCta": "Создать аккаунт",
+  "forgotPassword": "Забыли пароль?",
+  "signUpFailed": "Не удалось создать аккаунт. Попробуйте снова.",
+  "accountExists": "Этот телефон или эл. почта уже зарегистрированы.",
+  "invalidPhone": "Неверный телефон или эл. почта.",
+  "passwordTooShort": "Пароль должен быть не короче 6 символов.",
+  "recoveryCodeTitle": "Код восстановления",
+  "recoveryCodeBody": "Если вы забудете пароль, восстановить аккаунт можно только этим кодом. Сохраните его в надёжном месте — код больше не будет показан.",
+  "copyCode": "Копировать",
+  "codeCopied": "Код скопирован",
+  "recoveryCodeSavedCta": "Я сохранил",
+  "recoverTitle": "Восстановить пароль",
+  "recoveryCodeHint": "Код восстановления",
+  "newPasswordHint": "Новый пароль",
+  "resetPasswordCta": "Сменить пароль",
+  "recoverFailed": "Не удалось восстановить. Попробуйте снова.",
+  "invalidRecoveryCode": "Неверный код восстановления.",
+  "passwordResetSuccess": "Пароль изменён.",
+  "changePhoneTitle": "Изменить вход",
+  "changePhoneNav": "Изменить вход",
+  "newPhoneHint": "Новый телефон или эл. почта",
+  "changePhoneCta": "Изменить",
+  "changePhoneSuccess": "Вход изменён.",
+  "changePhoneFailed": "Не удалось изменить. Попробуйте снова.",
+  "phoneInUse": "Этот телефон или эл. почта уже используются.",
+  "licenseActivation": "Активация лицензии",
+  "activationCode": "Код активации",
+  "activate": "Активировать",
+  "licenseActive": "Лицензия активна",
+  "invalidActivationCode": "Неверный код",
+  "licenseActivated": "Лицензия активирована",
+  "activatingLicense": "Активация…",
+  "licensePhoneBound": "Лицензия привязана к номеру {phone}. Сохраните этот номер, чтобы восстановить доступ после переустановки.",
+  "@licensePhoneBound": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "licenseContinue": "Продолжить",
+  "featuresUnlocked": "Доступные функции",
+  "recycleBin": "Корзина",
+  "contacts": "Контакты",
+  "restore": "Восстановить",
+  "permanentDelete": "Удалить навсегда",
+  "emptyBin": "Очистить корзину",
+  "confirmEmptyBin": "Очистить корзину?",
+  "confirmPermanentDelete": "Удалить навсегда?",
+  "binIsEmpty": "Корзина пуста",
+  "exportPdf": "Экспорт PDF",
+  "exportExcel": "Экспорт Excel",
+  "reports": "Отчёты",
+  "dateRange": "Диапазон дат",
+  "from": "С",
+  "to": "По",
+  "contactStatement": "Выписка по контакту (PDF)",
+  "allEntriesExcel": "Все записи (Excel)",
+  "uploadToCloud": "Загрузить в облако",
+  "restoreFromCloud": "Восстановить из облака",
+  "cloudUploadSuccess": "Резервная копия загружена",
+  "cloudRestoreSuccess": "Данные восстановлены",
+  "noCloudBackupFound": "Облачная копия не найдена",
+  "cloudOperationFailed": "Ошибка: {error}",
+  "@cloudOperationFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "about": "О программе",
+  "version": "Версия",
+  "expensesTitle": "Расходы",
+  "navExpenses": "Расходы",
+  "expense": "Расход",
+  "addExpense": "Добавить расход",
+  "editExpense": "Изменить расход",
+  "expenseAmount": "Сумма",
+  "expenseCategory": "Категория",
+  "expenseMethod": "Метод",
+  "expenseMethodCash": "Наличные",
+  "expenseMethodBank": "Банк",
+  "expenseDate": "Дата расхода",
+  "expenseNote": "Примечание",
+  "totalOut": "Всего расходов",
+  "newCategory": "Новая категория",
+  "expensesByCategory": "Расходы по категориям",
+  "selectCategory": "Выберите категорию",
+  "categoryShare": "{percentage}%",
+  "@categoryShare": {
+    "placeholders": {
+      "percentage": {
+        "type": "String"
+      }
+    }
+  },
+  "emptyExpenses": "Нет расходов",
+  "expenseCategoryRent": "Аренда",
+  "expenseCategoryTransport": "Транспорт",
+  "expenseCategoryUtilities": "Коммунальные услуги",
+  "expenseCategoryWages": "Зарплата",
+  "expenseCategoryGoods": "Товары",
+  "expenseCategoryFood": "Еда",
+  "expenseCategoryCommunication": "Связь",
+  "expenseCategoryOther": "Прочее",
+  "thisWeek": "На этой неделе",
+  "thisMonth": "В этом месяце",
+  "customRange": "Пользовательский диапазон",
+  "loading": "Загрузка...",
+  "errorLoadingData": "Ошибка: не удалось загрузить данные",
+  "unknown": "Неизвестно",
+  "upgradeTitle": "Toý depderi Pro",
+  "upgradeFreeLimitReached": "Лимит бесплатной версии исчерпан",
+  "upgradeProFeature": "Это функция Pro",
+  "upgradeContactToActivate": "Свяжитесь с нами для активации",
+  "upgradeHaveCode": "У меня есть код активации",
+  "upgradeContinueFree": "Продолжить бесплатно",
+  "upgradeProBenefits": "В Pro неограниченные контакты, записи, платежи и расходы",
+  "upgradeGetPro": "Получить Pro",
+  "smartAddTitle": "Ввод по тексту",
+  "smartAddHint": "Пример: 'Ахмет дал 500 манатов'",
+  "smartAddExample": "Пример:",
+  "smartAddParse": "Разобрать",
+  "smartAddParsing": "Обработка...",
+  "smartAddProcessing": "Текст обрабатывается",
+  "smartAddSelectContact": "Выбрать",
+  "smartAddSave": "Подтвердить и сохранить",
+  "optionPayment": "Платёж",
+  "optionNewDebt": "Новый долг",
+  "paymentSettleHint": "Погашает существующий долг",
+  "newDebtHint": "Создаёт новую запись долга",
+  "upgradeExcelExport": "Экспорт в Excel - функция Pro",
+  "upgradeIouSharing": "Совместное использование выписки - функция Pro",
+  "upgradeCloudBackup": "Облачная резервная копия - функция Pro",
+  "upgradeVoice": "Голосовой ввод - функция Pro",
+  "upgradeSmartAdd": "Умный ввод текста - функция Pro",
+  "licensePlayInfo": "Введите код активации для активации Pro или продолжайте бесплатно.",
+  "licenseSupportContact": "Свяжитесь с нами для получения помощи",
+  "licenseManualPaymentInfo": "Приобретите Pro сами, связавшись с нами, чтобы получить код активации.",
+  "onbSkip": "Пропустить",
+  "onbNext": "Далее",
+  "onbStart": "Начать",
+  "chooseLanguage": "Выберите язык",
+  "onbPage1Title": "Вести учёт теперь просто",
+  "onbPage1Body": "Долги клиентов и долги поставщикам — всё в одном месте.",
+  "onbPage2Title": "Всё в одной кнопке «+»",
+  "onbPage2Body": "Долги, платежи и расходы добавляются кнопкой «+» внизу. Платёж автоматически закрывает старые счета.",
+  "onbPage3Title": "Готово!",
+  "onbPage3Body": "В занятое время делайте голосовые или текстовые заметки — они попадут на страницу «Заметки», а позже превратятся в записи одним нажатием. PIN, резервная копия, экспорт — в настройках.",
+  "greetingNight": "Доброй ночи",
+  "greetingMorning": "Доброе утро",
+  "greetingDay": "Добрый день",
+  "greetingEvening": "Добрый вечер",
+  "netBalance": "Чистый остаток",
+  "appTagline": "Ваша финансовая книга учёта",
+  "moveToRecycleBinQuestion": "Переместить в корзину?",
+  "movedToRecycleBin": "Перемещено в корзину",
+  "deleteError": "Ошибка при удалении",
+  "paymentDeleteBlocked": "Нельзя удалить платёж: связанный остаток кредита уже использован.",
+  "genericError": "Ошибка: {error}",
+  "@genericError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmTitle": "Подтвердите",
+  "result": "РЕЗУЛЬТАТ",
+  "typeLabel": "Тип",
+  "retry": "Заново",
+  "tryAgain": "Попробуйте снова",
+  "today": "Сегодня",
+  "voiceTagline": "Голосом — очень просто",
+  "voiceLockedBody": "Голосовой ввод доступен в Pro. Разовая активация.",
+  "unlockLicense": "Открыть лицензию",
+  "voiceSayEntry": "Произнесите запись",
+  "voiceExample": "Скажите, например: «Ахмету 500 манат долг»",
+  "voiceTapToStop": "Нажмите, чтобы остановить",
+  "voiceProcessing": "Обработка голоса",
+  "voiceTranscriptLabel": "Распознанный текст",
+  "workspace": "Рабочее пространство",
+  "pinSubtitle": "6-значный код",
+  "autoApplyCreditDesc": "Переплата автоматически переходит на следующий открытый долг",
+  "supportSection": "Поддержка",
+  "helpAndSupport": "Помощь и поддержка",
+  "privacyTitle": "Конфиденциальность",
+  "privacyNote": "Все записи хранятся только на этом телефоне. «Голосовой» и «текстовый ввод» отправляют сказанное или введённое в Google для распознавания. Облачная копия — по желанию: она хранится только в вашем аккаунте.",
+  "proPrice": "400 TMT в год",
+  "proFeatureUnlimited": "Безлимит контактов, записей и платежей",
+  "proFeatureExpenses": "Безлимит расходов и свои категории",
+  "proFeatureSharing": "Отправка выписки (PDF) и экспорт (Excel)",
+  "proFeatureCloud": "Облачная копия и восстановление",
+  "proFeatureAi": "Текстовый ввод с ИИ",
+  "trialDaysLeft": "Пробный Pro: осталось {count} дн.",
+  "@trialDaysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trialEndsToday": "Пробный Pro заканчивается сегодня",
+  "licenseExpiresSoon": "Pro истекает через {count} дн. — продлите заранее",
+  "@licenseExpiresSoon": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statementTitle": "Выписка",
+  "statementDate": "Дата: {date}",
+  "@statementDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "statementOwedToYou": "Вам должны: {amount}",
+  "@statementOwedToYou": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "statementYouOwe": "Вы должны: {amount}",
+  "@statementYouOwe": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "statementBalanceLabel": "Баланс",
+  "statementSettledLabel": "Погашенные записи",
+  "shareExport": "Поделиться",
+  "shareExportDesc": "Поделиться отчётом в PDF или Excel",
+  "documentLanguage": "Язык документа",
+  "exportFormat": "Формат",
+  "pdfStatement": "PDF-выписка",
+  "pdfStatementDesc": "Профессиональная выписка по счёту",
+  "accountStatement": "Выписка по счёту",
+  "statementActivity": "История операций",
+  "debit": "Дебет",
+  "credit": "Кредит",
+  "descriptionLabel": "Описание",
+  "openingBalance": "Начальный баланс",
+  "closingBalance": "Итоговый баланс",
+  "paymentsReceived": "Полученные платежи",
+  "paymentsSent": "Выплаченные платежи",
+  "pageOf": "Страница {current}/{total}",
+  "@pageOf": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "statusLabel": "Статус",
+  "balance": "Остаток",
+  "direction": "Направление",
+  "fieldLabelFullName": "ИМЯ И ФАМИЛИЯ",
+  "favoriteSubtitle": "Показывать вверху списка",
+  "notePlaceholder": "Дополнительная заметка...",
+  "sectionDetails": "Детали",
+  "receivableSubtitle": "Мне должны",
+  "payableSubtitle": "Я должен",
+  "directionReceivedLabel": "Получил",
+  "directionReceivedSubtitle": "Деньги пришли",
+  "directionSentLabel": "Отдал",
+  "directionSentSubtitle": "Деньги ушли",
+  "writeDebtAction": "Записать долг",
+  "quickPeopleSection": "Люди",
+  "contactOwesYouChip": "{name} должен вам: {amount}",
+  "@contactOwesYouChip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "youOweContactChip": "Вы должны {name}: {amount}",
+  "@youOweContactChip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "noOpenDebtChip": "Открытых долгов нет — будет записано как переплата",
+  "paymentAmountLabel": "Сумма платежа",
+  "whoLabel": "Кто",
+  "nextAllocate": "Далее: Распределить",
+  "discardTitle": "Выйти?",
+  "discardBody": "Введённые данные будут потеряны.",
+  "discardConfirm": "Выйти",
+  "discardCancel": "Остаться",
+  "paymentLockedError": "Изменить платёж нельзя: остаток кредита уже использован.",
+  "guideNavLabel": "Руководство",
+  "guideTitle": "Руководство",
+  "guideSec1Title": "Добавление операции",
+  "guideSec1Body": "Нажмите «+» внизу экрана. Сначала выберите «С контактом» или «Без контакта», затем укажите выполненную операцию.",
+  "guideSec2Title": "С контактом",
+  "guideSec2Body": "Выберите клиента или поставщика. Можно записать продажу или покупку в долг либо за наличные, получение оплаты по долгу или погашение своего долга.",
+  "guideSec3Title": "Без контакта",
+  "guideSec3Body": "Записывайте продажу или покупку товара за наличные, расход, внесение денег в кассу и получение денег из кассы.",
+  "guideSec4Title": "Как меняются долг и касса?",
+  "guideSec4Body": "У каждого контакта один общий остаток. Новая операция увеличивает, уменьшает или не меняет долг. Платёж вычитается из общего остатка — закрывать каждый долг отдельно не нужно. Перед сохранением также показано влияние на кассу.",
+  "guideSec5Title": "Заметки",
+  "guideSec5Body": "Нажмите «+» на странице «Заметки» и добавьте голосовую или текстовую заметку. Позже её можно открыть и превратить в нужную учётную запись.",
+  "guideSec6Title": "Расходы",
+  "guideSec6Body": "В разделе «Без контакта» выберите «Расход», укажите сумму и категорию. Наличный расход уменьшает остаток кассы.",
+  "guideSec7Title": "Отчёты и PDF",
+  "guideSec7Body": "Создавайте отчёт по контакту или общий и делитесь им в виде PDF.",
+  "guideSec8Title": "Резервная копия и облако",
+  "guideSec8Body": "Данные хранятся только на телефоне. Делайте резервную копию в файл или загружайте в облако (Pro).",
+  "guideSec9Title": "Pro и пробный период",
+  "guideSec9Body": "Заметки, расширенные возможности и облако доступны в Pro. Их можно попробовать в бесплатном пробном периоде.",
+  "profileSection": "Профиль",
+  "profileNameLabel": "Ваше имя",
+  "profileNameHint": "Введите имя",
+  "profileNameUnset": "Не задано",
+  "welcomeTitle": "Добро пожаловать!",
+  "welcomeNameLabel": "Ваше имя (по желанию)",
+  "welcomeNameHint": "Введите имя",
+  "welcomeGuideLine": "Полное руководство доступно в Настройках.",
+  "welcomeOpenGuide": "Открыть руководство",
+  "welcomeSkip": "Пропустить",
+  "inboxTitle": "Входящие",
+  "inboxEmpty": "Ничего нет. Запишите голос или сделайте фото.",
+  "inboxPendingCount": "{count} заметок ожидают",
+  "@inboxPendingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inboxShowDone": "Показать выполненные",
+  "inboxHideDone": "Скрыть выполненные",
+  "inboxCreateEntry": "Создать запись",
+  "inboxDeleteCapture": "Подтвердить удаление",
+  "inboxDeleteCaptureBody": "Эта заметка и файл будут удалены навсегда.",
+  "captureVoice": "Записать голос",
+  "capturePhoto": "Сделать фото",
+  "captureGallery": "Выбрать из галереи",
+  "captureSaveNote": "Сохранить заметку",
+  "captureOptionalNote": "Примечание (необязательно)",
+  "captureDiscard": "Подтвердить отмену",
+  "captureDiscardBody": "Эта запись будет удалена.",
+  "captureRecording": "Запись идёт…",
+  "captureTimeCap": "Максимум 90 сек",
+  "capturePhotoRetake": "Снять заново",
+  "capturePhotoPreview": "Фото",
+  "captureNotOnDevice": "Нет на этом устройстве",
+  "inboxDashboardNudge": "{count} голос/фото ожидают",
+  "@inboxDashboardNudge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "autoInsertButton": "Авто-вставка",
+  "autoInsertParseAll": "Разобрать все",
+  "autoInsertConfirmTitle": "Будет создана запись",
+  "autoInsertConfirmSave": "Подтвердить и сохранить",
+  "autoInsertConfirmCancel": "Изменить",
+  "autoInsertNoNetwork": "Нет интернета. Введите вручную.",
+  "autoInsertNotConfigured": "Сервер не настроен.",
+  "autoInsertError": "Не удалось распознать: {reason}",
+  "@autoInsertError": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "autoInsertContactUnresolved": "Выберите контакт",
+  "autoInsertBatchDone": "Все обработаны",
+  "proFeatureAutoInsert": "Авто-вставка голосовых заметок (Pro)",
+  "yesterday": "Вчера",
+  "history": "История",
+  "contactNotFound": "Контакт не найден",
+  "deleteAccount": "Удалить аккаунт",
+  "deleteAccountConfirmTitle": "Удалить аккаунт?",
+  "deleteAccountConfirmBody": "Ваш аккаунт и все облачные резервные копии будут удалены навсегда. Это действие необратимо.",
+  "deleteAccountError": "Не удалось удалить аккаунт",
+  "deleteAccountSuccess": "Аккаунт удалён",
+  "deleteLocalDataTitle": "Удалить данные и на этом телефоне?",
+  "deleteLocalDataBody": "Аккаунт удалён. Удалить также данные учёта, сохранённые на этом телефоне? Это действие необратимо.",
+  "deleteLocalDataConfirm": "Удалить с телефона",
+  "keepLocalData": "Оставить",
+  "localDataDeleted": "Данные на телефоне удалены"
+}

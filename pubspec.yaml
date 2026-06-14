@@ -1,0 +1,101 @@
+name: toy_depderi
+description: Toý depderi — offline-first Turkmen wedding planner & gift ledger
+version: 1.0.0+1
+publish_to: 'none'
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # State management
+  flutter_riverpod: ^2.5.1
+  riverpod_annotation: ^2.3.5
+
+  # Navigation
+  go_router: ^14.2.0
+
+  # Local database
+  drift: ^2.18.0
+  sqlite3_flutter_libs: ^0.5.24
+  path_provider: ^2.1.4
+  path: ^1.9.0
+
+  # Code generation support
+  freezed_annotation: ^2.4.4
+  json_annotation: ^4.9.0
+
+  # Secure storage
+  flutter_secure_storage: ^9.2.2
+
+  # Localization / formatting
+  intl: ^0.20.2
+
+  # File operations
+  file_picker: ^8.0.3
+  share_plus: ^10.0.0
+  archive: ^3.6.1
+
+  # Export
+  pdf: ^3.11.1
+  printing: ^5.13.0
+  excel: ^4.0.2
+
+  # Voice + Camera
+  audioplayers: ^6.1.0
+  record: ^6.0.0
+  image: ^4.3.0
+  image_picker: ^1.1.2
+  permission_handler: ^11.3.1
+
+  # Connectivity
+  connectivity_plus: ^6.0.3
+
+  # Utilities
+  uuid: ^4.4.0
+  crypto: ^3.0.3
+  google_fonts: ^6.2.1
+  package_info_plus: ^8.1.2
+  sentry_flutter: ^8.14.2
+  dart_jsonwebtoken: ^3.4.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  build_runner: ^2.4.11
+  drift_dev: ^2.18.0
+  freezed: ^2.5.2
+  json_serializable: ^6.8.0
+  riverpod_generator: ^2.4.0
+  custom_lint: ^0.6.4
+  riverpod_lint: ^2.3.10
+  flutter_lints: ^4.0.0
+  mocktail: ^1.0.0
+  flutter_launcher_icons: ^0.14.1
+
+flutter:
+  uses-material-design: true
+  generate: true
+
+  # Bundled Unicode font for PDF export. The `pdf` package's default font
+  # (Helvetica/WinAnsi) is Latin-only, so Cyrillic and Turkmen diacritics print
+  # blank. Noto Sans covers Cyrillic + Latin Extended; it is bundled (not
+  # fetched at runtime) so statements render correctly fully offline.
+  assets:
+    - assets/fonts/NotoSans-Regular.ttf
+    - assets/fonts/NotoSans-Bold.ttf
+
+# App launcher icon — "H · Ledger Rule" mark on the emerald brand system.
+# Regenerate after changing assets/icon/* with:
+#   dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/icon/icon.png"
+  min_sdk_android: 26
+  adaptive_icon_foreground: "assets/icon/icon_foreground.png"
+  adaptive_icon_background: "assets/icon/icon_background.png"
