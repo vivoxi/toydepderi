@@ -32,16 +32,9 @@ class SettingsDaoImpl extends DatabaseAccessor<AppDatabase>
       AppSettingsCompanion(
         id: const Value(1),
         displayCurrency: Value(settings.displayCurrency),
-        defaultCurrency: Value(settings.defaultCurrency),
-        defaultRate: Value(settings.defaultRate),
         pinEnabled: Value(settings.pinEnabled),
-        autoApplyCreditBalance: Value(settings.autoApplyCreditBalance),
         userName: Value(settings.userName),
         language: Value(settings.language),
-        cloudEnabled: Value(settings.cloudEnabled),
-        expensesEnabled: Value(settings.expensesEnabled),
-        kassaEnabled: Value(settings.kassaEnabled),
-        openingCashTmt: Value(settings.openingCashTmt),
       ),
     );
   }
@@ -51,16 +44,9 @@ class SettingsDaoImpl extends DatabaseAccessor<AppDatabase>
   AppSettingsModel _rowToSettings(AppSettingsRow row) {
     return AppSettingsModel(
       displayCurrency: row.displayCurrency,
-      defaultCurrency: row.defaultCurrency,
-      defaultRate: row.defaultRate,
       pinEnabled: row.pinEnabled,
-      autoApplyCreditBalance: row.autoApplyCreditBalance,
       language: row.language,
       userName: row.userName,
-      cloudEnabled: row.cloudEnabled,
-      expensesEnabled: row.expensesEnabled,
-      kassaEnabled: row.kassaEnabled,
-      openingCashTmt: row.openingCashTmt,
     );
   }
 }

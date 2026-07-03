@@ -116,4 +116,57 @@ void main() {
             .getSingle();
     expect(after.celebrationKind, 'wedding');
   });
+
+  test('v2 → v3 migration drops the hasap columns and keeps surviving values',
+      () async {
+    // Simulate a device on schema v2: app_settings still has the hasap-era
+    // columns and holds a saved row. The v3 open must rebuild the table
+    // without them while preserving the Toý fields.
+    final migrated = AppDatabase.forTesting(NativeDatabase.memory(
+      setup: (raw) {
+        raw.execute('''
+          CREATE TABLE app_settings (
+            id INTEGER NOT NULL PRIMARY KEY,
+            display_currency TEXT NOT NULL DEFAULT 'TMT',
+            default_currency TEXT NOT NULL DEFAULT 'TMT',
+            default_rate REAL NOT NULL DEFAULT 20.0,
+            pin_enabled INTEGER NOT NULL DEFAULT 0,
+            pin_hash TEXT NULL,
+            auto_apply_credit_balance INTEGER NOT NULL DEFAULT 0,
+            language TEXT NOT NULL DEFAULT 'tk',
+            cloud_enabled INTEGER NOT NULL DEFAULT 0,
+            expenses_enabled INTEGER NOT NULL DEFAULT 1,
+            user_name TEXT NULL,
+            kassa_enabled INTEGER NOT NULL DEFAULT 1,
+            opening_cash_tmt INTEGER NOT NULL DEFAULT 0,
+            last_backup_at INTEGER NULL,
+            last_backup_location TEXT NULL
+          )
+        ''');
+        raw.execute(
+            "INSERT INTO app_settings (id, display_currency, pin_enabled, "
+            "language, user_name, kassa_enabled, opening_cash_tmt) "
+            "VALUES (1, 'USD', 1, 'ru', 'Aman', 1, 12345)");
+        raw.execute('PRAGMA user_version = 2');
+      },
+    ));
+    addTearDown(migrated.close);
+
+    final row = await migrated.select(migrated.appSettings).getSingle();
+    expect(row.displayCurrency, 'USD');
+    expect(row.pinEnabled, isTrue);
+    expect(row.language, 'ru');
+    expect(row.userName, 'Aman');
+
+    final columns = await migrated
+        .customSelect('PRAGMA table_info(app_settings)')
+        .get()
+        .then((rows) => rows.map((r) => r.data['name'] as String).toList());
+    expect(
+      columns,
+      isNot(anyOf(contains('kassa_enabled'), contains('opening_cash_tmt'),
+          contains('default_rate'), contains('pin_hash'))),
+    );
+    expect(columns, containsAll(['display_currency', 'last_backup_at']));
+  });
 }

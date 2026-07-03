@@ -30,28 +30,8 @@ class SettingsNotifier extends StateNotifier<AppSettingsModel> {
     await _dao.saveSettings(state);
   }
 
-  Future<void> setDefaultCurrency(String currency) async {
-    state = state.copyWith(defaultCurrency: currency);
-    await _dao.saveSettings(state);
-  }
-
-  Future<void> setDefaultRate(double rate) async {
-    state = state.copyWith(defaultRate: rate);
-    await _dao.saveSettings(state);
-  }
-
   Future<void> setPinEnabled(bool enabled) async {
     state = state.copyWith(pinEnabled: enabled);
-    await _dao.saveSettings(state);
-  }
-
-  Future<void> setAutoApplyCredit(bool value) async {
-    state = state.copyWith(autoApplyCreditBalance: value);
-    await _dao.saveSettings(state);
-  }
-
-  Future<void> setCloudEnabled(bool enabled) async {
-    state = state.copyWith(cloudEnabled: enabled);
     await _dao.saveSettings(state);
   }
 
@@ -60,21 +40,6 @@ class SettingsNotifier extends StateNotifier<AppSettingsModel> {
     state = state.copyWith(
       userName: (trimmed == null || trimmed.isEmpty) ? null : trimmed,
     );
-    await _dao.saveSettings(state);
-  }
-
-  Future<void> setExpensesEnabled(bool enabled) async {
-    state = state.copyWith(expensesEnabled: enabled);
-    await _dao.saveSettings(state);
-  }
-
-  Future<void> setKassaEnabled(bool enabled) async {
-    state = state.copyWith(kassaEnabled: enabled);
-    await _dao.saveSettings(state);
-  }
-
-  Future<void> setOpeningCashTmt(int cents) async {
-    state = state.copyWith(openingCashTmt: cents);
     await _dao.saveSettings(state);
   }
 }

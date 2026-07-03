@@ -238,22 +238,12 @@ class Tasks extends Table {
 class AppSettings extends Table {
   IntColumn get id => integer()();
   TextColumn get displayCurrency => text().withDefault(const Constant('TMT'))();
-  TextColumn get defaultCurrency => text().withDefault(const Constant('TMT'))();
-  RealColumn get defaultRate => real().withDefault(const Constant(20.0))();
+  // The PIN itself lives in secure storage (PinRepository); this flag only
+  // gates the lock screen.
   BoolColumn get pinEnabled => boolean().withDefault(const Constant(false))();
-  TextColumn get pinHash => text().nullable()();
-  BoolColumn get autoApplyCreditBalance =>
-      boolean().withDefault(const Constant(false))();
   TextColumn get language => text().withDefault(const Constant('tk'))();
-  BoolColumn get cloudEnabled => boolean().withDefault(const Constant(false))();
-  BoolColumn get expensesEnabled =>
-      boolean().withDefault(const Constant(true))();
 
   TextColumn get userName => text().nullable()();
-
-  // Kassa (cash book). Enabled by default; opening balance in TMT cents.
-  BoolColumn get kassaEnabled => boolean().withDefault(const Constant(true))();
-  IntColumn get openingCashTmt => integer().withDefault(const Constant(0))();
 
   // Last successful backup (loud last-backup home state). Folds the former
   // backup_metadata table into settings.
@@ -302,7 +292,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -329,6 +319,14 @@ class AppDatabase extends _$AppDatabase {
         onUpgrade: (m, from, to) async {
           if (from < 2) {
             await m.addColumn(toys, toys.celebrationKind);
+          }
+          if (from < 3) {
+            // De-fork: rebuild app_settings without the hasap-depderi columns
+            // (default_currency, default_rate, pin_hash, auto_apply_credit_
+            // balance, cloud_enabled, expenses_enabled, kassa_enabled,
+            // opening_cash_tmt). alterTable copies the surviving columns.
+            // ignore: experimental_member_use
+            await m.alterTable(TableMigration(appSettings));
           }
         },
         beforeOpen: (details) async {

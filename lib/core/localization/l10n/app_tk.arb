@@ -1,292 +1,43 @@
 {
   "@@locale": "tk",
   "appName": "Toý depderi",
-  "dashboardTitle": "Baş sahypa",
   "navDashboard": "Baş sahypa",
-  "navTransactions": "Hereketler",
-  "navContacts": "Kontaktlar",
-  "navSettings": "Sazlamalar",
-  "navHasaplar": "Depder",
-  "navNotes": "Bellikler",
-  "addSheetTitle": "Näme goşmaly?",
-  "addSheetOpen": "Goş",
-  "addSheetGroupPeople": "Algy-Bergi",
-  "addSheetGroupCash": "Kassa",
-  "addSheetTolegSubtitle": "Karz üçin pul geldi ýa gitdi",
-  "addSheetExpenseSubtitle": "Kärende, ýangyç…",
-  "addCashInSubtitle": "Söwda, goýum",
-  "addCashOutSubtitle": "Diňe kassadan pul alyndy",
-  "addSheetKassaTolegSubtitle": "Nagt töleg",
-  "kassaAdd": "Goş",
-  "kassaKindPaymentIn": "Töleg alyndy",
-  "kassaKindPaymentOut": "Töleg berildi",
-  "kassaKindSale": "Nagt söwda",
-  "kassaRowCashBuy": "Nagt satyn alma",
-  "dueCashLentLabel": "Karz berildi",
-  "dueCashBorrowedLabel": "Karz alyndy",
-  "adjustmentInLabel": "Pul goýdum",
-  "adjustmentOutLabel": "Pul aldym",
-  "kassaCountAction": "Sanadym",
-  "kassaCountPrompt": "Kassada näçe pul bar?",
-  "kassaCountNote": "Sanaw düzedişi",
-  "kassaSetupPrompt": "Häzir kassaňyzda näçe pul bar?",
-  "kassaSetupStart": "Başla",
-  "kassaLockedBackfill": "Nagt hereketleriňiz eýýäm ýazylýar — Pro açylanda kassa taryhyňyz taýýar bolar.",
-  "settlementLater": "Soň tölär",
-  "settlementNow": "Häzir töledi",
-  "settlementQuestion": "Töleg?",
-  "quickNoteSection": "Çalt bellik — soň hasaba geçirersiňiz",
-  "voiceNoteTile": "Ses bilen bellik",
-  "textNoteTile": "Tekst bilen bellik",
-  "actionMoneyIn": "Pul aldym",
-  "actionMoneyOut": "Pul berdim",
-  "actionGoodsOut": "Haryt berdim",
-  "actionGoodsIn": "Haryt aldym",
-  "actionContactPresent": "Kontakt bar",
-  "actionContactPresentSubtitle": "Karzyna ýa-da nagt söwda we karz tölegleri",
-  "actionContactAbsent": "Kontakt ýok",
-  "actionContactAbsentSubtitle": "Nagt haryt söwdasy, çykdajy we kassa hereketleri",
-  "actionWhoTitle": "Kim bilen?",
-  "actionNoPerson": "Adam ýok",
-  "actionIntentTitle": "Näme boldy?",
-  "operationCreditSale": "Karzyna haryt satdym",
-  "operationCashSale": "Nagt satdym",
-  "operationCashGoodsSale": "Nagt haryt satdym",
-  "operationCreditPurchase": "Karzyna haryt aldym",
-  "operationCashPurchase": "Nagt aldym",
-  "operationCashGoodsPurchase": "Nagt haryt aldym",
-  "operationReceivablePayment": "Algymdan töleg aldym",
-  "operationPayablePayment": "Bergimden töledim",
-  "operationLoanGiven": "Karz pul berdim",
-  "operationLoanReceived": "Karz pul aldym",
-  "repaymentActions": "Karzy azaltmak",
-  "operationCashDeposit": "Kassa pul goýdum",
-  "operationCashWithdrawal": "Kassadan pul aldym",
-  "intentNewDebt": "Karz köpelýär",
-  "intentDebtPayment": "Karz azalýar",
-  "intentPaidNow": "Karz üýtgemeýär",
-  "intentIPaidNow": "Häzir töledim",
-  "intentExpense": "Çykdajy",
-  "intentCashAdjustment": "Kassa düzediş",
-  "intentCashDeposit": "Kassa goýum",
-  "intentNewDebtSubtitle": "Täze karz döreýär",
-  "intentDebtPaymentSubtitle": "Öňki karz azalýar",
-  "intentPaidNowSubtitle": "Karz galmaz, kassa üýtgär",
-  "intentExpenseSubtitle": "Kontakt ýok çykdajy",
-  "intentCashAdjustmentSubtitle": "Diňe kassa üýtgär",
-  "kassaMoneyIncreases": "Kassa puly köpelýär",
-  "kassaMoneyDecreases": "Kassa puly azalýar",
-  "kassaMoneyUnchanged": "Kassa puly üýtgemeýär",
-  "previewOwesMe": "Ol maňa {amount} bermeli",
-  "@previewOwesMe": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "previewIOwe": "Men oňa {amount} bermeli",
-  "@previewIOwe": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "previewBalanced": "Hasap deň",
-  "actionSaved": "Saklandy",
-  "textNoteHint": "Belligiňizi ýazyň…",
-  "noteSavedToast": "Bellige alyndy",
-  "noteSavedView": "Görmek",
-  "hasaplarTabDebts": "Algy-bergi",
-  "quickNoteCardCaption": "Bellikler sahypasyna düşer",
-  "totalReceivable": "Algy",
-  "totalPayable": "Bergi",
   "total": "Jemi",
-  "expensesThisMonth": "Çykdajylar (bu aý)",
-  "overdue": "Möhleti geçen",
-  "overdueCount": "{count} hasabyň möhleti geçen",
-  "@overdueCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "entries": "Algy/Bergi",
-  "payments": "Tölegler",
   "expenses": "Çykdajylar",
-  "addEntry": "Algy/Bergi goş",
   "addPayment": "Töleg goş",
-  "addContact": "Kontakt goş",
   "save": "Sakla",
   "cancel": "Ýatyr",
   "confirm": "Tassykla",
   "delete": "Poz",
-  "edit": "Üýtget",
   "amount": "Mukdar",
   "currency": "Walýuta",
-  "rate": "Kurs",
   "dueDate": "Möhleti",
-  "entryDate": "Sene",
   "note": "Bellik",
-  "attachments": "Goşundylar",
-  "attachPhoto": "Surat goş",
-  "attachDocument": "Resminama goş",
-  "camera": "Kamera",
-  "gallery": "Galereýa",
-  "attachmentTooLarge": "Faýl 25 MB-dan uly bolup bilmez",
-  "attachmentFailed": "Goşundyny goşup bolmady",
-  "receivable": "Algy",
-  "payable": "Bergi",
-  "customer": "Müşderi",
-  "supplier": "Üpjünçi",
-  "both": "Ikisi hem",
-  "cash": "Nagt",
-  "bank": "Bank",
-  "mixed": "Garyşyk",
   "statusOpen": "Açyk",
   "statusPartial": "Bölekleýin",
-  "remainingLabel": "Galan",
   "statusClosed": "Ýapyk",
-  "statusOverpaid": "Artyk tölenilen",
-  "creditBalance": "Artyk töleg galyndysy",
-  "overpaymentCreated": "Artyk töleg: {amount} {currency} karz galdy",
-  "@overpaymentCreated": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      },
-      "currency": {
-        "type": "String"
-      }
-    }
-  },
-  "licenseCode": "Lisenziýa kody",
-  "voiceEntry": "Ses bilen giriziş",
-  "recordAudio": "Ses ýaz",
-  "parseVoice": "Sesi derle",
-  "voicePreview": "Netijäni gözden geçir",
-  "voiceConfirm": "Tassykla we sakla",
-  "noInternet": "Internet ýok. Ses giriziş elýeterli däl.",
   "pinSetup": "PIN kody belläň",
   "pinEnter": "PIN kody giriziň",
   "pinIncorrect": "Nädogry PIN kody",
   "cloudBackup": "Bulut ätiýaçlyk nusgasy",
-  "exportJson": "Ätiýaçlyk nusga (JSON)",
   "importJson": "Ýükle (JSON)",
-  "emptyContacts": "Kontakt ýok. Täze kontakt goşuň.",
-  "emptyEntries": "Entek algy-bergi ýok. Goşmak üçin «+» basyň.",
-  "emptyPayments": "Töleg ýok.",
-  "quickActions": "Çalt amallar",
-  "favoriteContacts": "Saýlanan kontaktlar",
-  "recentTransactions": "Soňky hereketler",
-  "contact": "Kontakt",
-  "selectContact": "Kontakt saýlaň",
-  "entryType": "Hasap görnüşi",
-  "settlementType": "Hasaplaşyk",
-  "advancedOptions": "Goşmaça",
-  "kassa": "Kassa",
-  "kassaBalance": "Kassa galyndysy",
-  "cashIn": "Girdi",
-  "cashOut": "Çykdy",
-  "openingCashBalance": "Başlangyç nagt galyndy",
-  "addCashIn": "Girdi",
-  "addCashOut": "Pul çykdy",
-  "kassaEmpty": "Nagt hereket ýok. Nagt tölegler we çykdajylar şu ýerde görüner.",
-  "kassaShowLabel": "Kassany görkez",
-  "upgradeKassa": "Kassa Pro bölümi",
-  "due": "Möhletli",
-  "settlementCash": "Nagt söwda",
-  "settlementHint": "Nagt söwda — şu wagt ýapylýar, kassa düşýär. Möhletli — açyk karz bolup galýar.",
-  "fieldRequired": "Bu meýdan hökmany",
-  "amountMustBePositive": "Mukdar noldan uly bolmaly",
-  "rateMustBePositive": "Kurs noldan uly bolmaly",
-  "applyCreditTitle": "Karz galyndysy bar",
-  "applyCreditBody": "Bu kontaktyň açyk karz galyndysy bar. Täze hasaba ulanmakçymy?",
-  "editEntry": "Hasaby üýtget",
-  "selectDate": "Sene saýlaň",
-  "received": "Alynan",
-  "sent": "Berilen",
-  "paymentDirection": "Töleg ugry",
-  "paymentDate": "Töleg senesi",
-  "paymentMethod": "Töleg usuly",
-  "methodGoods": "Haryt bilen",
-  "methodForgiven": "Bagyşlandy",
-  "settleOtherWay": "Başga usul bilen ýapmak",
-  "paymentKassaNoChange": "Kassa üýtgemez",
-  "paymentKassaCashInHint": "Nagt alnan töleg kassany artdyrýar",
-  "paymentKassaCashOutHint": "Nagt berlen töleg kassany azaldýar",
-  "paymentKassaBankHint": "Bank tölegi kassany üýtgetmez",
-  "paymentKassaMixedHint": "Garyşyk töleg häzir kassa hökmünde hasaplanýar",
-  "allocationPreview": "Paýlamak gözegçiligi",
-  "paymentReceivedTitle": "Töleg alyndy",
-  "paymentSentTitle": "Töleg berildi",
-  "allocationApplied": "ULANYLDY",
-  "allocationCovered": "Örtüldi",
-  "allocationEntryNumber": "Hasap #{number}",
-  "@allocationEntryNumber": {
-    "placeholders": {
-      "number": {
-        "type": "int"
-      }
-    }
-  },
-  "back": "Yza",
-  "confirmAndSave": "Tassyk we sakla",
-  "overpaymentTitle": "Artyk töleg",
-  "overpaymentCreditMessage": "{amount} artyk tölegine geçer",
-  "@overpaymentCreditMessage": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "willBeClosed": "Ýapyljak",
-  "willBePartial": "Bölekleýin töleniljek",
-  "paymentSaved": "Töleg saklandy",
-  "editPayment": "Tölegi üýtget",
-  "noOpenEntries": "Açyk hasap ýok",
   "search": "Gözleg",
   "all": "Hemmesi",
-  "editContact": "Kontakty üýtget",
   "phone": "Telefon",
-  "favorite": "Saýlanan",
-  "exportStatement": "Hasabat çykar (PDF)",
-  "contactDeleted": "Kontakt öçürildi",
-  "deleteContactTitle": "Kontakty öçür",
-  "deleteContactQuestion": "Bu kontakty öçürmekçimi?",
   "undo": "Yza al",
-  "contactType": "Kontakt görnüşi",
-  "enterPin": "PIN giriziň",
-  "wrongPin": "Nädogry PIN",
   "pinLocked": "PIN gulplandy — 30 s garaşyň",
-  "pinAttemptsRemaining": "{count} synanyşyk galdy",
-  "@pinAttemptsRemaining": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "settings": "Sazlamalar",
   "displayCurrency": "Görkeziliş walýutasy",
-  "defaultCurrency": "Deslapky walýuta",
-  "defaultRate": "Deslapky kurs",
   "language": "Dil",
   "turkmen": "Türkmençe",
   "russian": "Rusça",
   "pinSection": "PIN",
   "enablePin": "PIN-i açmak",
   "changePin": "PIN-i üýtgetmek",
-  "setPinTitle": "PIN belläň",
   "confirmPinTitle": "PIN-i tassyklaň",
   "pinMismatch": "PIN-ler deň däl, täzeden synanyşyň",
   "pinSet": "PIN bellendi",
-  "expenseTracking": "Çykdajy hasaby",
-  "expenseTrackingDesc": "Çykdajylary yzarlamagy açyp/öçür",
-  "autoApplyCredit": "Artyk tölegi awtomatik ulanmak",
   "licenseSection": "Lisenziýa",
   "licenseExpires": "Möhleti: {date}",
   "@licenseExpires": {
@@ -301,18 +52,11 @@
   "voiceEntryEnabled": "Ses bilen giriziş: açyk",
   "backupSection": "Ýatlanma we dikeltme",
   "backupNow": "Eksport",
-  "exportSection": "Eksport",
-  "excelFile": "Excel faýly",
-  "jsonBackupSubtitle": "JSON ätiýaçlyk nusgasy",
-  "backupCreateAction": "Ýaz",
   "startFreeTrial": "Mugt synagy başlat",
   "startFreeTrialDesc": "30 günlük Pro synagyny işjeňleşdir",
   "trialActivatedMessage": "Synag işjeňleşdirildi",
   "trialActivationFailed": "Synagy işjeňleşdirip bolmady. Soňra synanyşyň.",
   "restoreFromFile": "Import",
-  "confirmFileRestoreTitle": "Faýldan dikeltmek?",
-  "confirmCloudRestoreTitle": "Bulutdan dikeltmek?",
-  "confirmRestoreBody": "Häzirki maglumatlaryň hemmesi ätiýaçlyk nusgadaky maglumatlar bilen çalşyrylar.",
   "restoreReplacesCurrentData": "Häzirki maglumatlar çalşyrylar",
   "fileRestoreSuccess": "Ätiýaçlyk dikeldildi",
   "restorePreviewTitle": "Ätiýaçlygy gözden geçir",
@@ -321,64 +65,12 @@
   "restoreSchemaVersion": "Shema wersiýasy",
   "restoreBackupTooNew": "Bu ätiýaçlyk has täze wersiýadan — açyp bolmaýar.",
   "restoreBackupInvalid": "Ätiýaçlyk faýly zaýalanan ýa-da nädogry.",
-  "cloudBackupSection": "Bulut ätiýaçlanmasy",
-  "cloudAccount": "Bulut hasaby",
-  "signIn": "Giriş",
-  "signOut": "Çykyş",
-  "emailHint": "E-poçta",
-  "passwordHint": "Açar söz",
-  "signingIn": "Girilýär…",
-  "signInFailed": "Giriş başartmady: {error}",
-  "@signInFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "signedInAs": "Giriş edilen: {email}",
-  "@signedInAs": {
-    "placeholders": {
-      "email": {
-        "type": "String"
-      }
-    }
-  },
-  "phoneHint": "Telefon ýa-da e-poçta",
-  "createAccountToggle": "Hasabyňyz ýokmy? Dörediň",
-  "haveAccountToggle": "Hasabyňyz barmy? Giriň",
-  "createAccountCta": "Hasap döret",
-  "forgotPassword": "Açar sözi unutdyňyzmy?",
-  "signUpFailed": "Hasap döretmek başartmady. Gaýtadan synanyşyň.",
-  "accountExists": "Bu telefon ýa-da e-poçta eýýäm hasaba alnan.",
-  "invalidPhone": "Telefon ýa-da e-poçta nädogry.",
-  "passwordTooShort": "Açar söz azyndan 6 simwol bolmaly.",
-  "recoveryCodeTitle": "Dikeldiş kody",
-  "recoveryCodeBody": "Açar sözüňizi unutsaňyz, hasabyňyzy diňe şu kod bilen dikeldip bilersiňiz. Ony ygtybarly ýerde saklaň — bu kod gaýtadan görkezilmez.",
-  "copyCode": "Nusgala",
-  "codeCopied": "Kod nusgalandy",
-  "recoveryCodeSavedCta": "Sakladym",
-  "recoverTitle": "Açar sözi dikelt",
-  "recoveryCodeHint": "Dikeldiş kody",
-  "newPasswordHint": "Täze açar söz",
-  "resetPasswordCta": "Açar sözi täzele",
-  "recoverFailed": "Dikeltmek başartmady. Gaýtadan synanyşyň.",
-  "invalidRecoveryCode": "Dikeldiş kody nädogry.",
-  "passwordResetSuccess": "Açar söz täzelendi.",
-  "changePhoneTitle": "Girişi üýtget",
-  "changePhoneNav": "Girişi üýtget",
-  "newPhoneHint": "Täze telefon ýa-da e-poçta",
-  "changePhoneCta": "Üýtget",
-  "changePhoneSuccess": "Giriş üýtgedildi.",
-  "changePhoneFailed": "Üýtgetmek başartmady. Gaýtadan synanyşyň.",
-  "phoneInUse": "Bu telefon ýa-da e-poçta eýýäm ulanylýar.",
   "licenseActivation": "Lisenziýa işjeňleşdirmesi",
   "activationCode": "Işjeňleşdiriş kody",
   "activate": "Işjeňleşdirmek",
   "licenseActive": "Lisenziýa işjeň",
   "invalidActivationCode": "Nädogry kod",
   "licenseActivated": "Lisenziýa işjeňleşdirildi",
-  "activatingLicense": "Işjeňleşdirilýär…",
   "licensePhoneBound": "Lisenziýa {phone} belgä baglandy. Programmany täzeden gurnanyňyzda dikeltmek üçin bu belgini ýadyňyzda saklaň.",
   "@licensePhoneBound": {
     "placeholders": {
@@ -389,149 +81,30 @@
   },
   "licenseContinue": "Dowam etmek",
   "featuresUnlocked": "Açylan mümkinçilikler",
-  "recycleBin": "Zyňyndylar gutusy",
-  "contacts": "Kontaktlar",
   "restore": "Dikelt",
-  "permanentDelete": "Hemişelik öç",
-  "emptyBin": "Gutyny arassala",
-  "confirmEmptyBin": "Gutyny arassalamak isleýärsiňizmi?",
-  "confirmPermanentDelete": "Hemişelik öçürmek isleýärsiňizmi?",
-  "binIsEmpty": "Guty boş",
-  "exportPdf": "PDF çykar",
-  "exportExcel": "Excel çykar",
-  "reports": "Hasabatlar",
-  "dateRange": "Sene aralygy",
-  "from": "Başlangyç",
-  "to": "Ahyry",
-  "contactStatement": "Kontakt hasabaty (PDF)",
-  "allEntriesExcel": "Ähli ýazgylary (Excel)",
-  "uploadToCloud": "Buluda ýükle",
-  "restoreFromCloud": "Bulutdan dikelt",
-  "cloudUploadSuccess": "Ätiýaçlyk nusgasy ýüklendi",
-  "cloudRestoreSuccess": "Maglumatlar dikeldildi",
-  "noCloudBackupFound": "Bulut nusgasy ýok",
-  "cloudOperationFailed": "Ýalňyşlyk: {error}",
-  "@cloudOperationFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "about": "Programma barada",
   "version": "Wersiýa",
-  "expensesTitle": "Çykdajylar",
-  "navExpenses": "Çykdajylar",
-  "expense": "Çykdajy",
   "addExpense": "Çykdajy goş",
-  "editExpense": "Çykdajyny üýtget",
-  "expenseAmount": "Mukdar",
-  "expenseCategory": "Kategoriýa",
-  "expenseMethod": "Töleg usuly",
-  "expenseMethodCash": "Nagt",
-  "expenseMethodBank": "Bank",
-  "expenseDate": "Çykdajy senesi",
-  "expenseNote": "Bellik",
-  "totalOut": "Jemi çykdajy",
-  "newCategory": "Täze kategoriýa",
-  "expensesByCategory": "Kategoriýa boýunça çykdajylar",
-  "selectCategory": "Kategoriýa saýlaň",
-  "categoryShare": "{percentage}%",
-  "@categoryShare": {
-    "placeholders": {
-      "percentage": {
-        "type": "String"
-      }
-    }
-  },
-  "emptyExpenses": "Çykdajy ýok",
-  "expenseCategoryRent": "Kärende",
-  "expenseCategoryTransport": "Ulag",
-  "expenseCategoryUtilities": "Jemagat hyzmatlary",
-  "expenseCategoryWages": "Aýlyk",
-  "expenseCategoryGoods": "Harytlar",
-  "expenseCategoryFood": "Iýmit",
-  "expenseCategoryCommunication": "Aragatnaşyk",
-  "expenseCategoryOther": "Beýleki",
-  "thisWeek": "Bu hepde",
-  "thisMonth": "Bu aý",
-  "customRange": "Saýlanan aralyk",
   "loading": "Ýüklenýär...",
-  "errorLoadingData": "Maglumat ýüklenip bilmedi",
-  "unknown": "Näbelli",
   "upgradeTitle": "Toý depderi Pro",
-  "upgradeFreeLimitReached": "Mugt çäk doldy",
-  "upgradeProFeature": "Bu Pro mümkinçiligi",
   "upgradeContactToActivate": "Işjeňleşdirmek üçin biziň bilen habarlaşyň",
   "upgradeHaveCode": "Işjeňleşdiriş kodym bar",
   "upgradeContinueFree": "Mugt dowam et",
-  "upgradeProBenefits": "Pro-da çäksiz kontaktlar, hasaplar, tölegler we çykdajylar",
-  "upgradeGetPro": "Pro satyn al",
-  "smartAddTitle": "Tekst bilen giriziş",
-  "smartAddHint": "Mysal: 'Ahmed 500 manat berdi'",
-  "smartAddExample": "Mysal:",
-  "smartAddParse": "Derňe",
-  "smartAddParsing": "Işlenýär...",
-  "smartAddProcessing": "Tekst işlenýär",
-  "smartAddSelectContact": "Saýlaň",
-  "smartAddSave": "Tassykla we sakla",
-  "optionPayment": "Töleg",
-  "optionNewDebt": "Täze hasap",
-  "paymentSettleHint": "Bar bolan hasaby ýapýar",
-  "newDebtHint": "Täze algy/bergi açýar",
-  "upgradeExcelExport": "Excel çykarmak Pro bölümü",
-  "upgradeIouSharing": "Hasabat paýlaşmak Pro bölümü",
-  "upgradeCloudBackup": "Bulut ätiýaçlanmasy Pro bölümü",
-  "upgradeVoice": "Ses bilen giriziş Pro bölümü",
-  "upgradeSmartAdd": "Tekst bilen giriziş Pro bölümü",
   "licensePlayInfo": "Pro-ny işjeňleşdirmek üçin alyş kodyňyzy giriziň ýa-da erkin görnüş bilen dowam ediň.",
   "licenseSupportContact": "Kömek üçin biziň bilen habarlaşyň",
   "licenseManualPaymentInfo": "Pro-ny algynyzyň özi, biziň bilen habarlaşyp alyş kodyny alyp bileňiz.",
   "onbSkip": "Geç",
   "onbNext": "Indiki",
   "onbStart": "Başla",
-  "chooseLanguage": "Dili saýlaň",
   "onbPage1Title": "Hasap ýöretmek indi aňsat",
   "onbPage1Body": "Müşderilerden algy, üpjünçilere bergi — bary bir ýerde.",
   "onbPage2Title": "Hemme zat bir «+» düwmede",
   "onbPage2Body": "Algy, bergi, töleg we çykdajy — ählisi aşakdaky «+» düwmesinden goşulýar. Töleg girizseňiz, köne hasaplar awtomatik ýapylýar.",
   "onbPage3Title": "Taýyn!",
   "onbPage3Body": "Başagaý wagtyňyz ses ýa-da tekst bilen bellik alyň — olar Bellikler sahypasyna düşer, soň bir basym bilen hasaba geçirersiňiz. PIN, ätiýaçlama, eksport — sazlamalarda.",
-  "greetingNight": "Gijäňiz haýyrly",
-  "greetingMorning": "Ertiriňiz haýyrly",
-  "greetingDay": "Gündiziňiz haýyrly",
-  "greetingEvening": "Agşamyňyz haýyrly",
-  "netBalance": "Sap galyndy",
-  "appTagline": "Maliýe hasap depderiňiz",
-  "moveToRecycleBinQuestion": "Zyňyndylar gutusyna geçirilsinmi?",
-  "movedToRecycleBin": "Zyňyndylar gutusyna geçirildi",
-  "deleteError": "Öçürmekde ýalňyşlyk boldy",
-  "paymentDeleteBlocked": "Bu tölegi öçürip bolmady: baglanan karz galyndysy eýýäm ulanyldy.",
-  "genericError": "Ýalňyşlyk: {error}",
-  "@genericError": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "confirmTitle": "Tassyklaň",
-  "result": "NETIJE",
-  "typeLabel": "Görnüş",
-  "retry": "Täzeden",
-  "tryAgain": "Gaýtadan synanyşyň",
-  "today": "Şu gün",
-  "voiceTagline": "Ses bilen örän aňsat",
-  "voiceLockedBody": "Ses bilen hasap girizmek Pro-da elýeterli. Bir gezeklik işjeňleşdiriş.",
-  "unlockLicense": "Lisenziýany açmak",
-  "voiceSayEntry": "Hasaby aýdyň",
-  "voiceExample": "«Ahmede 500 manat algy» ýaly aýdyň",
-  "voiceTapToStop": "Saklamak üçin basyň",
-  "voiceProcessing": "Ses işlenýär",
-  "voiceTranscriptLabel": "Eşidilen söz",
+  "appTagline": "Toý hasabyňyz — bir depderde",
   "workspace": "Iş giňişligi",
   "pinSubtitle": "6 sanly kod",
-  "autoApplyCreditDesc": "Artyk töleg indiki açyk hasaba awtomatiki geçer",
   "supportSection": "Kömek",
   "helpAndSupport": "Kömek we goldaw",
   "privacyTitle": "Gizlinlik",
@@ -542,122 +115,8 @@
   "proFeatureSharing": "Hasabat paýlaşmak (PDF) we eksport (Excel)",
   "proFeatureCloud": "Bulut ätiýaçlama we dikeltme",
   "proFeatureAi": "AI bilen tekst giriziş",
-  "trialDaysLeft": "Pro synag: {count} gün galdy",
-  "@trialDaysLeft": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "trialEndsToday": "Pro synag şu gün gutarýar",
-  "licenseExpiresSoon": "Pro {count} günden gutarýar — uzaltmagy unutmaň",
-  "@licenseExpiresSoon": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "statementTitle": "Hasabat",
-  "statementDate": "Senesi: {date}",
-  "@statementDate": {
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "statementOwedToYou": "Size bergi: {amount}",
-  "@statementOwedToYou": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "statementYouOwe": "Siziň bergiňiz: {amount}",
-  "@statementYouOwe": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "statementBalanceLabel": "Galan",
-  "statementSettledLabel": "Ýapylan hasaplar",
-  "shareExport": "Paýlaş",
-  "shareExportDesc": "Hasabaty PDF ýa-da Excel görnüşinde paýlaş",
-  "documentLanguage": "Resminamanyň dili",
-  "exportFormat": "Format",
-  "pdfStatement": "PDF göçürme",
-  "pdfStatementDesc": "Professional hasap göçürmesi",
-  "accountStatement": "Hasap göçürmesi",
-  "statementActivity": "Hereketleriň taryhy",
-  "debit": "Debet",
-  "credit": "Kredit",
-  "descriptionLabel": "Beýany",
-  "openingBalance": "Başlangyç balans",
-  "closingBalance": "Jemleýji balans",
-  "paymentsReceived": "Alnan tölegler",
-  "paymentsSent": "Berlen tölegler",
-  "pageOf": "Sahypa {current}/{total}",
-  "@pageOf": {
-    "placeholders": {
-      "current": {
-        "type": "String"
-      },
-      "total": {
-        "type": "String"
-      }
-    }
-  },
-  "statusLabel": "Ýagdaý",
   "balance": "Galyndy",
   "direction": "Ugur",
-  "fieldLabelFullName": "ADY WE FAMILIÝASY",
-  "favoriteSubtitle": "Iň üstünde görkez",
-  "notePlaceholder": "Goşmaça bellik...",
-  "sectionDetails": "Maglumat",
-  "receivableSubtitle": "Ol maňa bermeli",
-  "payableSubtitle": "Men oňa bermeli",
-  "directionReceivedLabel": "Aldym",
-  "directionReceivedSubtitle": "Pul geldi",
-  "directionSentLabel": "Berdim",
-  "directionSentSubtitle": "Pul gitdi",
-  "writeDebtAction": "Karz ýaz",
-  "quickPeopleSection": "Adamlar",
-  "contactOwesYouChip": "{name} size bermeli: {amount}",
-  "@contactOwesYouChip": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "youOweContactChip": "Siz {name} bermeli: {amount}",
-  "@youOweContactChip": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "noOpenDebtChip": "Açyk karz ýok — artyk töleg hökmünde ýazylar",
-  "paymentAmountLabel": "Töleg mukdary",
-  "whoLabel": "Kim",
-  "nextAllocate": "Indiki: Ýerleşdirmek",
-  "discardTitle": "Çykmak?",
-  "discardBody": "Girizen maglumatlaryňyz ýitiriler.",
-  "discardConfirm": "Çyk",
-  "discardCancel": "Gal",
-  "paymentLockedError": "Bu tölegi üýtgedip bolmaýar: karz galyndysy ulanylan.",
   "guideNavLabel": "Gollanma",
   "guideTitle": "Gollanma",
   "guideSec1Title": "Täze ýazgy goşmak",
@@ -682,78 +141,7 @@
   "profileNameLabel": "Adyňyz",
   "profileNameHint": "Adyňyzy ýazyň",
   "profileNameUnset": "Bellenmedik",
-  "welcomeTitle": "Hoş geldiňiz!",
-  "welcomeNameLabel": "Adyňyz (islege bagly)",
-  "welcomeNameHint": "Adyňyzy ýazyň",
-  "welcomeGuideLine": "Doly gollanma Sazlamalarda elýeterli.",
-  "welcomeOpenGuide": "Gollanmany aç",
-  "welcomeSkip": "Geç",
-  "inboxTitle": "Gelen gutujyk",
-  "inboxEmpty": "Hiç zat ýok. Ses ýazyň ýa-da surat düşüriň.",
-  "inboxPendingCount": "{count} ýazgy garaşýar",
-  "@inboxPendingCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "inboxShowDone": "Tamamlananlary görkez",
-  "inboxHideDone": "Tamamlananlary gizle",
-  "inboxCreateEntry": "Ýazgy döret",
-  "inboxDeleteCapture": "Pozuşy tassykla",
-  "inboxDeleteCaptureBody": "Bu ýazgy we faýl hemişelik öçüriler.",
-  "captureVoice": "Ses ýaz",
-  "capturePhoto": "Surat düşür",
-  "captureGallery": "Galerýadan saýla",
-  "captureSaveNote": "Belligi sakla",
-  "captureOptionalNote": "Bellik (islege bagly)",
-  "captureDiscard": "Pozuşy tassykla",
-  "captureDiscardBody": "Bu ýazgy pozular.",
-  "captureRecording": "Ýazgy barýar…",
-  "captureTimeCap": "Iň köp 90 sek",
-  "capturePhotoRetake": "Täzeden düşür",
-  "capturePhotoPreview": "Surat",
-  "captureNotOnDevice": "Bu enjamda ýok",
-  "inboxDashboardNudge": "{count} ses/surat garaşýar",
-  "@inboxDashboardNudge": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "autoInsertButton": "Awtomatik giriziş",
-  "autoInsertParseAll": "Hemmesini derle",
-  "autoInsertConfirmTitle": "Dörediljek ýazgy",
-  "autoInsertConfirmSave": "Tassykla we sakla",
-  "autoInsertConfirmCancel": "Düzet",
-  "autoInsertNoNetwork": "Internet ýok. El bilen giriziň.",
-  "autoInsertNotConfigured": "Serwer sazlanmadyk.",
-  "autoInsertError": "Ses düşünip bolmady: {reason}",
-  "@autoInsertError": {
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
-  "autoInsertContactUnresolved": "Kontakty saýlaň",
-  "autoInsertBatchDone": "Hemmesi işlendi",
   "proFeatureAutoInsert": "Ses ýazgylaryny awtomatik girizmek (Pro)",
-  "yesterday": "Düýn",
-  "history": "Taryh",
-  "contactNotFound": "Kontakt tapylmady",
-  "deleteAccount": "Hasaby öçür",
-  "deleteAccountConfirmTitle": "Hasaby öçürmeli?",
-  "deleteAccountConfirmBody": "Hasabyňyz we ähli bulut ätiýaçlyk nusgalary hemişelik öçüriler. Bu yza gaýtaryp bolmaýar.",
-  "deleteAccountError": "Hasaby öçürip bolmady",
-  "deleteAccountSuccess": "Hasap öçürildi",
-  "deleteLocalDataTitle": "Bu telefondaky maglumatlar hem öçürilsinmi?",
-  "deleteLocalDataBody": "Hasabyňyz öçürildi. Şu telefonda saklanýan hasaplaşyk maglumatlaryny hem öçürmek isleýärsiňizmi? Bu yza gaýtaryp bolmaýar.",
-  "deleteLocalDataConfirm": "Telefondan öçür",
-  "keepLocalData": "Galdyr",
-  "localDataDeleted": "Telefondaky maglumatlar öçürildi",
   "setupTitle": "Näme bellemekçi?",
   "setupSubtitle": "Dabaranyň görnüşini saýlaň — soň üýtgedip bilersiňiz.",
   "setupGroupToylar": "Toýlar",

@@ -5736,22 +5736,6 @@ class $AppSettingsTable extends AppSettings
       type: DriftSqlType.string,
       requiredDuringInsert: false,
       defaultValue: const Constant('TMT'));
-  static const VerificationMeta _defaultCurrencyMeta =
-      const VerificationMeta('defaultCurrency');
-  @override
-  late final GeneratedColumn<String> defaultCurrency = GeneratedColumn<String>(
-      'default_currency', aliasedName, false,
-      type: DriftSqlType.string,
-      requiredDuringInsert: false,
-      defaultValue: const Constant('TMT'));
-  static const VerificationMeta _defaultRateMeta =
-      const VerificationMeta('defaultRate');
-  @override
-  late final GeneratedColumn<double> defaultRate = GeneratedColumn<double>(
-      'default_rate', aliasedName, false,
-      type: DriftSqlType.double,
-      requiredDuringInsert: false,
-      defaultValue: const Constant(20.0));
   static const VerificationMeta _pinEnabledMeta =
       const VerificationMeta('pinEnabled');
   @override
@@ -5762,22 +5746,6 @@ class $AppSettingsTable extends AppSettings
       defaultConstraints:
           GeneratedColumn.constraintIsAlways('CHECK ("pin_enabled" IN (0, 1))'),
       defaultValue: const Constant(false));
-  static const VerificationMeta _pinHashMeta =
-      const VerificationMeta('pinHash');
-  @override
-  late final GeneratedColumn<String> pinHash = GeneratedColumn<String>(
-      'pin_hash', aliasedName, true,
-      type: DriftSqlType.string, requiredDuringInsert: false);
-  static const VerificationMeta _autoApplyCreditBalanceMeta =
-      const VerificationMeta('autoApplyCreditBalance');
-  @override
-  late final GeneratedColumn<bool> autoApplyCreditBalance =
-      GeneratedColumn<bool>('auto_apply_credit_balance', aliasedName, false,
-          type: DriftSqlType.bool,
-          requiredDuringInsert: false,
-          defaultConstraints: GeneratedColumn.constraintIsAlways(
-              'CHECK ("auto_apply_credit_balance" IN (0, 1))'),
-          defaultValue: const Constant(false));
   static const VerificationMeta _languageMeta =
       const VerificationMeta('language');
   @override
@@ -5786,50 +5754,12 @@ class $AppSettingsTable extends AppSettings
       type: DriftSqlType.string,
       requiredDuringInsert: false,
       defaultValue: const Constant('tk'));
-  static const VerificationMeta _cloudEnabledMeta =
-      const VerificationMeta('cloudEnabled');
-  @override
-  late final GeneratedColumn<bool> cloudEnabled = GeneratedColumn<bool>(
-      'cloud_enabled', aliasedName, false,
-      type: DriftSqlType.bool,
-      requiredDuringInsert: false,
-      defaultConstraints: GeneratedColumn.constraintIsAlways(
-          'CHECK ("cloud_enabled" IN (0, 1))'),
-      defaultValue: const Constant(false));
-  static const VerificationMeta _expensesEnabledMeta =
-      const VerificationMeta('expensesEnabled');
-  @override
-  late final GeneratedColumn<bool> expensesEnabled = GeneratedColumn<bool>(
-      'expenses_enabled', aliasedName, false,
-      type: DriftSqlType.bool,
-      requiredDuringInsert: false,
-      defaultConstraints: GeneratedColumn.constraintIsAlways(
-          'CHECK ("expenses_enabled" IN (0, 1))'),
-      defaultValue: const Constant(true));
   static const VerificationMeta _userNameMeta =
       const VerificationMeta('userName');
   @override
   late final GeneratedColumn<String> userName = GeneratedColumn<String>(
       'user_name', aliasedName, true,
       type: DriftSqlType.string, requiredDuringInsert: false);
-  static const VerificationMeta _kassaEnabledMeta =
-      const VerificationMeta('kassaEnabled');
-  @override
-  late final GeneratedColumn<bool> kassaEnabled = GeneratedColumn<bool>(
-      'kassa_enabled', aliasedName, false,
-      type: DriftSqlType.bool,
-      requiredDuringInsert: false,
-      defaultConstraints: GeneratedColumn.constraintIsAlways(
-          'CHECK ("kassa_enabled" IN (0, 1))'),
-      defaultValue: const Constant(true));
-  static const VerificationMeta _openingCashTmtMeta =
-      const VerificationMeta('openingCashTmt');
-  @override
-  late final GeneratedColumn<int> openingCashTmt = GeneratedColumn<int>(
-      'opening_cash_tmt', aliasedName, false,
-      type: DriftSqlType.int,
-      requiredDuringInsert: false,
-      defaultValue: const Constant(0));
   static const VerificationMeta _lastBackupAtMeta =
       const VerificationMeta('lastBackupAt');
   @override
@@ -5846,17 +5776,9 @@ class $AppSettingsTable extends AppSettings
   List<GeneratedColumn> get $columns => [
         id,
         displayCurrency,
-        defaultCurrency,
-        defaultRate,
         pinEnabled,
-        pinHash,
-        autoApplyCreditBalance,
         language,
-        cloudEnabled,
-        expensesEnabled,
         userName,
-        kassaEnabled,
-        openingCashTmt,
         lastBackupAt,
         lastBackupLocation
       ];
@@ -5879,65 +5801,19 @@ class $AppSettingsTable extends AppSettings
           displayCurrency.isAcceptableOrUnknown(
               data['display_currency']!, _displayCurrencyMeta));
     }
-    if (data.containsKey('default_currency')) {
-      context.handle(
-          _defaultCurrencyMeta,
-          defaultCurrency.isAcceptableOrUnknown(
-              data['default_currency']!, _defaultCurrencyMeta));
-    }
-    if (data.containsKey('default_rate')) {
-      context.handle(
-          _defaultRateMeta,
-          defaultRate.isAcceptableOrUnknown(
-              data['default_rate']!, _defaultRateMeta));
-    }
     if (data.containsKey('pin_enabled')) {
       context.handle(
           _pinEnabledMeta,
           pinEnabled.isAcceptableOrUnknown(
               data['pin_enabled']!, _pinEnabledMeta));
     }
-    if (data.containsKey('pin_hash')) {
-      context.handle(_pinHashMeta,
-          pinHash.isAcceptableOrUnknown(data['pin_hash']!, _pinHashMeta));
-    }
-    if (data.containsKey('auto_apply_credit_balance')) {
-      context.handle(
-          _autoApplyCreditBalanceMeta,
-          autoApplyCreditBalance.isAcceptableOrUnknown(
-              data['auto_apply_credit_balance']!, _autoApplyCreditBalanceMeta));
-    }
     if (data.containsKey('language')) {
       context.handle(_languageMeta,
           language.isAcceptableOrUnknown(data['language']!, _languageMeta));
     }
-    if (data.containsKey('cloud_enabled')) {
-      context.handle(
-          _cloudEnabledMeta,
-          cloudEnabled.isAcceptableOrUnknown(
-              data['cloud_enabled']!, _cloudEnabledMeta));
-    }
-    if (data.containsKey('expenses_enabled')) {
-      context.handle(
-          _expensesEnabledMeta,
-          expensesEnabled.isAcceptableOrUnknown(
-              data['expenses_enabled']!, _expensesEnabledMeta));
-    }
     if (data.containsKey('user_name')) {
       context.handle(_userNameMeta,
           userName.isAcceptableOrUnknown(data['user_name']!, _userNameMeta));
-    }
-    if (data.containsKey('kassa_enabled')) {
-      context.handle(
-          _kassaEnabledMeta,
-          kassaEnabled.isAcceptableOrUnknown(
-              data['kassa_enabled']!, _kassaEnabledMeta));
-    }
-    if (data.containsKey('opening_cash_tmt')) {
-      context.handle(
-          _openingCashTmtMeta,
-          openingCashTmt.isAcceptableOrUnknown(
-              data['opening_cash_tmt']!, _openingCashTmtMeta));
     }
     if (data.containsKey('last_backup_at')) {
       context.handle(
@@ -5964,29 +5840,12 @@ class $AppSettingsTable extends AppSettings
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       displayCurrency: attachedDatabase.typeMapping.read(
           DriftSqlType.string, data['${effectivePrefix}display_currency'])!,
-      defaultCurrency: attachedDatabase.typeMapping.read(
-          DriftSqlType.string, data['${effectivePrefix}default_currency'])!,
-      defaultRate: attachedDatabase.typeMapping
-          .read(DriftSqlType.double, data['${effectivePrefix}default_rate'])!,
       pinEnabled: attachedDatabase.typeMapping
           .read(DriftSqlType.bool, data['${effectivePrefix}pin_enabled'])!,
-      pinHash: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}pin_hash']),
-      autoApplyCreditBalance: attachedDatabase.typeMapping.read(
-          DriftSqlType.bool,
-          data['${effectivePrefix}auto_apply_credit_balance'])!,
       language: attachedDatabase.typeMapping
           .read(DriftSqlType.string, data['${effectivePrefix}language'])!,
-      cloudEnabled: attachedDatabase.typeMapping
-          .read(DriftSqlType.bool, data['${effectivePrefix}cloud_enabled'])!,
-      expensesEnabled: attachedDatabase.typeMapping
-          .read(DriftSqlType.bool, data['${effectivePrefix}expenses_enabled'])!,
       userName: attachedDatabase.typeMapping
           .read(DriftSqlType.string, data['${effectivePrefix}user_name']),
-      kassaEnabled: attachedDatabase.typeMapping
-          .read(DriftSqlType.bool, data['${effectivePrefix}kassa_enabled'])!,
-      openingCashTmt: attachedDatabase.typeMapping
-          .read(DriftSqlType.int, data['${effectivePrefix}opening_cash_tmt'])!,
       lastBackupAt: attachedDatabase.typeMapping.read(
           DriftSqlType.dateTime, data['${effectivePrefix}last_backup_at']),
       lastBackupLocation: attachedDatabase.typeMapping.read(
@@ -6003,33 +5862,17 @@ class $AppSettingsTable extends AppSettings
 class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
   final int id;
   final String displayCurrency;
-  final String defaultCurrency;
-  final double defaultRate;
   final bool pinEnabled;
-  final String? pinHash;
-  final bool autoApplyCreditBalance;
   final String language;
-  final bool cloudEnabled;
-  final bool expensesEnabled;
   final String? userName;
-  final bool kassaEnabled;
-  final int openingCashTmt;
   final DateTime? lastBackupAt;
   final String? lastBackupLocation;
   const AppSettingsRow(
       {required this.id,
       required this.displayCurrency,
-      required this.defaultCurrency,
-      required this.defaultRate,
       required this.pinEnabled,
-      this.pinHash,
-      required this.autoApplyCreditBalance,
       required this.language,
-      required this.cloudEnabled,
-      required this.expensesEnabled,
       this.userName,
-      required this.kassaEnabled,
-      required this.openingCashTmt,
       this.lastBackupAt,
       this.lastBackupLocation});
   @override
@@ -6037,21 +5880,11 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
     final map = <String, Expression>{};
     map['id'] = Variable<int>(id);
     map['display_currency'] = Variable<String>(displayCurrency);
-    map['default_currency'] = Variable<String>(defaultCurrency);
-    map['default_rate'] = Variable<double>(defaultRate);
     map['pin_enabled'] = Variable<bool>(pinEnabled);
-    if (!nullToAbsent || pinHash != null) {
-      map['pin_hash'] = Variable<String>(pinHash);
-    }
-    map['auto_apply_credit_balance'] = Variable<bool>(autoApplyCreditBalance);
     map['language'] = Variable<String>(language);
-    map['cloud_enabled'] = Variable<bool>(cloudEnabled);
-    map['expenses_enabled'] = Variable<bool>(expensesEnabled);
     if (!nullToAbsent || userName != null) {
       map['user_name'] = Variable<String>(userName);
     }
-    map['kassa_enabled'] = Variable<bool>(kassaEnabled);
-    map['opening_cash_tmt'] = Variable<int>(openingCashTmt);
     if (!nullToAbsent || lastBackupAt != null) {
       map['last_backup_at'] = Variable<DateTime>(lastBackupAt);
     }
@@ -6065,21 +5898,11 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
     return AppSettingsCompanion(
       id: Value(id),
       displayCurrency: Value(displayCurrency),
-      defaultCurrency: Value(defaultCurrency),
-      defaultRate: Value(defaultRate),
       pinEnabled: Value(pinEnabled),
-      pinHash: pinHash == null && nullToAbsent
-          ? const Value.absent()
-          : Value(pinHash),
-      autoApplyCreditBalance: Value(autoApplyCreditBalance),
       language: Value(language),
-      cloudEnabled: Value(cloudEnabled),
-      expensesEnabled: Value(expensesEnabled),
       userName: userName == null && nullToAbsent
           ? const Value.absent()
           : Value(userName),
-      kassaEnabled: Value(kassaEnabled),
-      openingCashTmt: Value(openingCashTmt),
       lastBackupAt: lastBackupAt == null && nullToAbsent
           ? const Value.absent()
           : Value(lastBackupAt),
@@ -6095,18 +5918,9 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
     return AppSettingsRow(
       id: serializer.fromJson<int>(json['id']),
       displayCurrency: serializer.fromJson<String>(json['displayCurrency']),
-      defaultCurrency: serializer.fromJson<String>(json['defaultCurrency']),
-      defaultRate: serializer.fromJson<double>(json['defaultRate']),
       pinEnabled: serializer.fromJson<bool>(json['pinEnabled']),
-      pinHash: serializer.fromJson<String?>(json['pinHash']),
-      autoApplyCreditBalance:
-          serializer.fromJson<bool>(json['autoApplyCreditBalance']),
       language: serializer.fromJson<String>(json['language']),
-      cloudEnabled: serializer.fromJson<bool>(json['cloudEnabled']),
-      expensesEnabled: serializer.fromJson<bool>(json['expensesEnabled']),
       userName: serializer.fromJson<String?>(json['userName']),
-      kassaEnabled: serializer.fromJson<bool>(json['kassaEnabled']),
-      openingCashTmt: serializer.fromJson<int>(json['openingCashTmt']),
       lastBackupAt: serializer.fromJson<DateTime?>(json['lastBackupAt']),
       lastBackupLocation:
           serializer.fromJson<String?>(json['lastBackupLocation']),
@@ -6118,17 +5932,9 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
     return <String, dynamic>{
       'id': serializer.toJson<int>(id),
       'displayCurrency': serializer.toJson<String>(displayCurrency),
-      'defaultCurrency': serializer.toJson<String>(defaultCurrency),
-      'defaultRate': serializer.toJson<double>(defaultRate),
       'pinEnabled': serializer.toJson<bool>(pinEnabled),
-      'pinHash': serializer.toJson<String?>(pinHash),
-      'autoApplyCreditBalance': serializer.toJson<bool>(autoApplyCreditBalance),
       'language': serializer.toJson<String>(language),
-      'cloudEnabled': serializer.toJson<bool>(cloudEnabled),
-      'expensesEnabled': serializer.toJson<bool>(expensesEnabled),
       'userName': serializer.toJson<String?>(userName),
-      'kassaEnabled': serializer.toJson<bool>(kassaEnabled),
-      'openingCashTmt': serializer.toJson<int>(openingCashTmt),
       'lastBackupAt': serializer.toJson<DateTime?>(lastBackupAt),
       'lastBackupLocation': serializer.toJson<String?>(lastBackupLocation),
     };
@@ -6137,34 +5943,17 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
   AppSettingsRow copyWith(
           {int? id,
           String? displayCurrency,
-          String? defaultCurrency,
-          double? defaultRate,
           bool? pinEnabled,
-          Value<String?> pinHash = const Value.absent(),
-          bool? autoApplyCreditBalance,
           String? language,
-          bool? cloudEnabled,
-          bool? expensesEnabled,
           Value<String?> userName = const Value.absent(),
-          bool? kassaEnabled,
-          int? openingCashTmt,
           Value<DateTime?> lastBackupAt = const Value.absent(),
           Value<String?> lastBackupLocation = const Value.absent()}) =>
       AppSettingsRow(
         id: id ?? this.id,
         displayCurrency: displayCurrency ?? this.displayCurrency,
-        defaultCurrency: defaultCurrency ?? this.defaultCurrency,
-        defaultRate: defaultRate ?? this.defaultRate,
         pinEnabled: pinEnabled ?? this.pinEnabled,
-        pinHash: pinHash.present ? pinHash.value : this.pinHash,
-        autoApplyCreditBalance:
-            autoApplyCreditBalance ?? this.autoApplyCreditBalance,
         language: language ?? this.language,
-        cloudEnabled: cloudEnabled ?? this.cloudEnabled,
-        expensesEnabled: expensesEnabled ?? this.expensesEnabled,
         userName: userName.present ? userName.value : this.userName,
-        kassaEnabled: kassaEnabled ?? this.kassaEnabled,
-        openingCashTmt: openingCashTmt ?? this.openingCashTmt,
         lastBackupAt:
             lastBackupAt.present ? lastBackupAt.value : this.lastBackupAt,
         lastBackupLocation: lastBackupLocation.present
@@ -6177,31 +5966,10 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
       displayCurrency: data.displayCurrency.present
           ? data.displayCurrency.value
           : this.displayCurrency,
-      defaultCurrency: data.defaultCurrency.present
-          ? data.defaultCurrency.value
-          : this.defaultCurrency,
-      defaultRate:
-          data.defaultRate.present ? data.defaultRate.value : this.defaultRate,
       pinEnabled:
           data.pinEnabled.present ? data.pinEnabled.value : this.pinEnabled,
-      pinHash: data.pinHash.present ? data.pinHash.value : this.pinHash,
-      autoApplyCreditBalance: data.autoApplyCreditBalance.present
-          ? data.autoApplyCreditBalance.value
-          : this.autoApplyCreditBalance,
       language: data.language.present ? data.language.value : this.language,
-      cloudEnabled: data.cloudEnabled.present
-          ? data.cloudEnabled.value
-          : this.cloudEnabled,
-      expensesEnabled: data.expensesEnabled.present
-          ? data.expensesEnabled.value
-          : this.expensesEnabled,
       userName: data.userName.present ? data.userName.value : this.userName,
-      kassaEnabled: data.kassaEnabled.present
-          ? data.kassaEnabled.value
-          : this.kassaEnabled,
-      openingCashTmt: data.openingCashTmt.present
-          ? data.openingCashTmt.value
-          : this.openingCashTmt,
       lastBackupAt: data.lastBackupAt.present
           ? data.lastBackupAt.value
           : this.lastBackupAt,
@@ -6216,17 +5984,9 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
     return (StringBuffer('AppSettingsRow(')
           ..write('id: $id, ')
           ..write('displayCurrency: $displayCurrency, ')
-          ..write('defaultCurrency: $defaultCurrency, ')
-          ..write('defaultRate: $defaultRate, ')
           ..write('pinEnabled: $pinEnabled, ')
-          ..write('pinHash: $pinHash, ')
-          ..write('autoApplyCreditBalance: $autoApplyCreditBalance, ')
           ..write('language: $language, ')
-          ..write('cloudEnabled: $cloudEnabled, ')
-          ..write('expensesEnabled: $expensesEnabled, ')
           ..write('userName: $userName, ')
-          ..write('kassaEnabled: $kassaEnabled, ')
-          ..write('openingCashTmt: $openingCashTmt, ')
           ..write('lastBackupAt: $lastBackupAt, ')
           ..write('lastBackupLocation: $lastBackupLocation')
           ..write(')'))
@@ -6234,39 +5994,17 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
   }
 
   @override
-  int get hashCode => Object.hash(
-      id,
-      displayCurrency,
-      defaultCurrency,
-      defaultRate,
-      pinEnabled,
-      pinHash,
-      autoApplyCreditBalance,
-      language,
-      cloudEnabled,
-      expensesEnabled,
-      userName,
-      kassaEnabled,
-      openingCashTmt,
-      lastBackupAt,
-      lastBackupLocation);
+  int get hashCode => Object.hash(id, displayCurrency, pinEnabled, language,
+      userName, lastBackupAt, lastBackupLocation);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is AppSettingsRow &&
           other.id == this.id &&
           other.displayCurrency == this.displayCurrency &&
-          other.defaultCurrency == this.defaultCurrency &&
-          other.defaultRate == this.defaultRate &&
           other.pinEnabled == this.pinEnabled &&
-          other.pinHash == this.pinHash &&
-          other.autoApplyCreditBalance == this.autoApplyCreditBalance &&
           other.language == this.language &&
-          other.cloudEnabled == this.cloudEnabled &&
-          other.expensesEnabled == this.expensesEnabled &&
           other.userName == this.userName &&
-          other.kassaEnabled == this.kassaEnabled &&
-          other.openingCashTmt == this.openingCashTmt &&
           other.lastBackupAt == this.lastBackupAt &&
           other.lastBackupLocation == this.lastBackupLocation);
 }
@@ -6274,85 +6012,44 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
 class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
   final Value<int> id;
   final Value<String> displayCurrency;
-  final Value<String> defaultCurrency;
-  final Value<double> defaultRate;
   final Value<bool> pinEnabled;
-  final Value<String?> pinHash;
-  final Value<bool> autoApplyCreditBalance;
   final Value<String> language;
-  final Value<bool> cloudEnabled;
-  final Value<bool> expensesEnabled;
   final Value<String?> userName;
-  final Value<bool> kassaEnabled;
-  final Value<int> openingCashTmt;
   final Value<DateTime?> lastBackupAt;
   final Value<String?> lastBackupLocation;
   const AppSettingsCompanion({
     this.id = const Value.absent(),
     this.displayCurrency = const Value.absent(),
-    this.defaultCurrency = const Value.absent(),
-    this.defaultRate = const Value.absent(),
     this.pinEnabled = const Value.absent(),
-    this.pinHash = const Value.absent(),
-    this.autoApplyCreditBalance = const Value.absent(),
     this.language = const Value.absent(),
-    this.cloudEnabled = const Value.absent(),
-    this.expensesEnabled = const Value.absent(),
     this.userName = const Value.absent(),
-    this.kassaEnabled = const Value.absent(),
-    this.openingCashTmt = const Value.absent(),
     this.lastBackupAt = const Value.absent(),
     this.lastBackupLocation = const Value.absent(),
   });
   AppSettingsCompanion.insert({
     this.id = const Value.absent(),
     this.displayCurrency = const Value.absent(),
-    this.defaultCurrency = const Value.absent(),
-    this.defaultRate = const Value.absent(),
     this.pinEnabled = const Value.absent(),
-    this.pinHash = const Value.absent(),
-    this.autoApplyCreditBalance = const Value.absent(),
     this.language = const Value.absent(),
-    this.cloudEnabled = const Value.absent(),
-    this.expensesEnabled = const Value.absent(),
     this.userName = const Value.absent(),
-    this.kassaEnabled = const Value.absent(),
-    this.openingCashTmt = const Value.absent(),
     this.lastBackupAt = const Value.absent(),
     this.lastBackupLocation = const Value.absent(),
   });
   static Insertable<AppSettingsRow> custom({
     Expression<int>? id,
     Expression<String>? displayCurrency,
-    Expression<String>? defaultCurrency,
-    Expression<double>? defaultRate,
     Expression<bool>? pinEnabled,
-    Expression<String>? pinHash,
-    Expression<bool>? autoApplyCreditBalance,
     Expression<String>? language,
-    Expression<bool>? cloudEnabled,
-    Expression<bool>? expensesEnabled,
     Expression<String>? userName,
-    Expression<bool>? kassaEnabled,
-    Expression<int>? openingCashTmt,
     Expression<DateTime>? lastBackupAt,
     Expression<String>? lastBackupLocation,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
       if (displayCurrency != null) 'display_currency': displayCurrency,
-      if (defaultCurrency != null) 'default_currency': defaultCurrency,
-      if (defaultRate != null) 'default_rate': defaultRate,
       if (pinEnabled != null) 'pin_enabled': pinEnabled,
-      if (pinHash != null) 'pin_hash': pinHash,
-      if (autoApplyCreditBalance != null)
-        'auto_apply_credit_balance': autoApplyCreditBalance,
       if (language != null) 'language': language,
-      if (cloudEnabled != null) 'cloud_enabled': cloudEnabled,
-      if (expensesEnabled != null) 'expenses_enabled': expensesEnabled,
       if (userName != null) 'user_name': userName,
-      if (kassaEnabled != null) 'kassa_enabled': kassaEnabled,
-      if (openingCashTmt != null) 'opening_cash_tmt': openingCashTmt,
       if (lastBackupAt != null) 'last_backup_at': lastBackupAt,
       if (lastBackupLocation != null)
         'last_backup_location': lastBackupLocation,
@@ -6362,34 +6059,17 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
   AppSettingsCompanion copyWith(
       {Value<int>? id,
       Value<String>? displayCurrency,
-      Value<String>? defaultCurrency,
-      Value<double>? defaultRate,
       Value<bool>? pinEnabled,
-      Value<String?>? pinHash,
-      Value<bool>? autoApplyCreditBalance,
       Value<String>? language,
-      Value<bool>? cloudEnabled,
-      Value<bool>? expensesEnabled,
       Value<String?>? userName,
-      Value<bool>? kassaEnabled,
-      Value<int>? openingCashTmt,
       Value<DateTime?>? lastBackupAt,
       Value<String?>? lastBackupLocation}) {
     return AppSettingsCompanion(
       id: id ?? this.id,
       displayCurrency: displayCurrency ?? this.displayCurrency,
-      defaultCurrency: defaultCurrency ?? this.defaultCurrency,
-      defaultRate: defaultRate ?? this.defaultRate,
       pinEnabled: pinEnabled ?? this.pinEnabled,
-      pinHash: pinHash ?? this.pinHash,
-      autoApplyCreditBalance:
-          autoApplyCreditBalance ?? this.autoApplyCreditBalance,
       language: language ?? this.language,
-      cloudEnabled: cloudEnabled ?? this.cloudEnabled,
-      expensesEnabled: expensesEnabled ?? this.expensesEnabled,
       userName: userName ?? this.userName,
-      kassaEnabled: kassaEnabled ?? this.kassaEnabled,
-      openingCashTmt: openingCashTmt ?? this.openingCashTmt,
       lastBackupAt: lastBackupAt ?? this.lastBackupAt,
       lastBackupLocation: lastBackupLocation ?? this.lastBackupLocation,
     );
@@ -6404,39 +6084,14 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
     if (displayCurrency.present) {
       map['display_currency'] = Variable<String>(displayCurrency.value);
     }
-    if (defaultCurrency.present) {
-      map['default_currency'] = Variable<String>(defaultCurrency.value);
-    }
-    if (defaultRate.present) {
-      map['default_rate'] = Variable<double>(defaultRate.value);
-    }
     if (pinEnabled.present) {
       map['pin_enabled'] = Variable<bool>(pinEnabled.value);
-    }
-    if (pinHash.present) {
-      map['pin_hash'] = Variable<String>(pinHash.value);
-    }
-    if (autoApplyCreditBalance.present) {
-      map['auto_apply_credit_balance'] =
-          Variable<bool>(autoApplyCreditBalance.value);
     }
     if (language.present) {
       map['language'] = Variable<String>(language.value);
     }
-    if (cloudEnabled.present) {
-      map['cloud_enabled'] = Variable<bool>(cloudEnabled.value);
-    }
-    if (expensesEnabled.present) {
-      map['expenses_enabled'] = Variable<bool>(expensesEnabled.value);
-    }
     if (userName.present) {
       map['user_name'] = Variable<String>(userName.value);
-    }
-    if (kassaEnabled.present) {
-      map['kassa_enabled'] = Variable<bool>(kassaEnabled.value);
-    }
-    if (openingCashTmt.present) {
-      map['opening_cash_tmt'] = Variable<int>(openingCashTmt.value);
     }
     if (lastBackupAt.present) {
       map['last_backup_at'] = Variable<DateTime>(lastBackupAt.value);
@@ -6452,17 +6107,9 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
     return (StringBuffer('AppSettingsCompanion(')
           ..write('id: $id, ')
           ..write('displayCurrency: $displayCurrency, ')
-          ..write('defaultCurrency: $defaultCurrency, ')
-          ..write('defaultRate: $defaultRate, ')
           ..write('pinEnabled: $pinEnabled, ')
-          ..write('pinHash: $pinHash, ')
-          ..write('autoApplyCreditBalance: $autoApplyCreditBalance, ')
           ..write('language: $language, ')
-          ..write('cloudEnabled: $cloudEnabled, ')
-          ..write('expensesEnabled: $expensesEnabled, ')
           ..write('userName: $userName, ')
-          ..write('kassaEnabled: $kassaEnabled, ')
-          ..write('openingCashTmt: $openingCashTmt, ')
           ..write('lastBackupAt: $lastBackupAt, ')
           ..write('lastBackupLocation: $lastBackupLocation')
           ..write(')'))
@@ -12343,17 +11990,9 @@ typedef $$AppSettingsTableCreateCompanionBuilder = AppSettingsCompanion
     Function({
   Value<int> id,
   Value<String> displayCurrency,
-  Value<String> defaultCurrency,
-  Value<double> defaultRate,
   Value<bool> pinEnabled,
-  Value<String?> pinHash,
-  Value<bool> autoApplyCreditBalance,
   Value<String> language,
-  Value<bool> cloudEnabled,
-  Value<bool> expensesEnabled,
   Value<String?> userName,
-  Value<bool> kassaEnabled,
-  Value<int> openingCashTmt,
   Value<DateTime?> lastBackupAt,
   Value<String?> lastBackupLocation,
 });
@@ -12361,17 +12000,9 @@ typedef $$AppSettingsTableUpdateCompanionBuilder = AppSettingsCompanion
     Function({
   Value<int> id,
   Value<String> displayCurrency,
-  Value<String> defaultCurrency,
-  Value<double> defaultRate,
   Value<bool> pinEnabled,
-  Value<String?> pinHash,
-  Value<bool> autoApplyCreditBalance,
   Value<String> language,
-  Value<bool> cloudEnabled,
-  Value<bool> expensesEnabled,
   Value<String?> userName,
-  Value<bool> kassaEnabled,
-  Value<int> openingCashTmt,
   Value<DateTime?> lastBackupAt,
   Value<String?> lastBackupLocation,
 });
@@ -12392,42 +12023,14 @@ class $$AppSettingsTableFilterComposer
       column: $table.displayCurrency,
       builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get defaultCurrency => $composableBuilder(
-      column: $table.defaultCurrency,
-      builder: (column) => ColumnFilters(column));
-
-  ColumnFilters<double> get defaultRate => $composableBuilder(
-      column: $table.defaultRate, builder: (column) => ColumnFilters(column));
-
   ColumnFilters<bool> get pinEnabled => $composableBuilder(
       column: $table.pinEnabled, builder: (column) => ColumnFilters(column));
-
-  ColumnFilters<String> get pinHash => $composableBuilder(
-      column: $table.pinHash, builder: (column) => ColumnFilters(column));
-
-  ColumnFilters<bool> get autoApplyCreditBalance => $composableBuilder(
-      column: $table.autoApplyCreditBalance,
-      builder: (column) => ColumnFilters(column));
 
   ColumnFilters<String> get language => $composableBuilder(
       column: $table.language, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<bool> get cloudEnabled => $composableBuilder(
-      column: $table.cloudEnabled, builder: (column) => ColumnFilters(column));
-
-  ColumnFilters<bool> get expensesEnabled => $composableBuilder(
-      column: $table.expensesEnabled,
-      builder: (column) => ColumnFilters(column));
-
   ColumnFilters<String> get userName => $composableBuilder(
       column: $table.userName, builder: (column) => ColumnFilters(column));
-
-  ColumnFilters<bool> get kassaEnabled => $composableBuilder(
-      column: $table.kassaEnabled, builder: (column) => ColumnFilters(column));
-
-  ColumnFilters<int> get openingCashTmt => $composableBuilder(
-      column: $table.openingCashTmt,
-      builder: (column) => ColumnFilters(column));
 
   ColumnFilters<DateTime> get lastBackupAt => $composableBuilder(
       column: $table.lastBackupAt, builder: (column) => ColumnFilters(column));
@@ -12453,44 +12056,14 @@ class $$AppSettingsTableOrderingComposer
       column: $table.displayCurrency,
       builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get defaultCurrency => $composableBuilder(
-      column: $table.defaultCurrency,
-      builder: (column) => ColumnOrderings(column));
-
-  ColumnOrderings<double> get defaultRate => $composableBuilder(
-      column: $table.defaultRate, builder: (column) => ColumnOrderings(column));
-
   ColumnOrderings<bool> get pinEnabled => $composableBuilder(
       column: $table.pinEnabled, builder: (column) => ColumnOrderings(column));
-
-  ColumnOrderings<String> get pinHash => $composableBuilder(
-      column: $table.pinHash, builder: (column) => ColumnOrderings(column));
-
-  ColumnOrderings<bool> get autoApplyCreditBalance => $composableBuilder(
-      column: $table.autoApplyCreditBalance,
-      builder: (column) => ColumnOrderings(column));
 
   ColumnOrderings<String> get language => $composableBuilder(
       column: $table.language, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<bool> get cloudEnabled => $composableBuilder(
-      column: $table.cloudEnabled,
-      builder: (column) => ColumnOrderings(column));
-
-  ColumnOrderings<bool> get expensesEnabled => $composableBuilder(
-      column: $table.expensesEnabled,
-      builder: (column) => ColumnOrderings(column));
-
   ColumnOrderings<String> get userName => $composableBuilder(
       column: $table.userName, builder: (column) => ColumnOrderings(column));
-
-  ColumnOrderings<bool> get kassaEnabled => $composableBuilder(
-      column: $table.kassaEnabled,
-      builder: (column) => ColumnOrderings(column));
-
-  ColumnOrderings<int> get openingCashTmt => $composableBuilder(
-      column: $table.openingCashTmt,
-      builder: (column) => ColumnOrderings(column));
 
   ColumnOrderings<DateTime> get lastBackupAt => $composableBuilder(
       column: $table.lastBackupAt,
@@ -12516,38 +12089,14 @@ class $$AppSettingsTableAnnotationComposer
   GeneratedColumn<String> get displayCurrency => $composableBuilder(
       column: $table.displayCurrency, builder: (column) => column);
 
-  GeneratedColumn<String> get defaultCurrency => $composableBuilder(
-      column: $table.defaultCurrency, builder: (column) => column);
-
-  GeneratedColumn<double> get defaultRate => $composableBuilder(
-      column: $table.defaultRate, builder: (column) => column);
-
   GeneratedColumn<bool> get pinEnabled => $composableBuilder(
       column: $table.pinEnabled, builder: (column) => column);
-
-  GeneratedColumn<String> get pinHash =>
-      $composableBuilder(column: $table.pinHash, builder: (column) => column);
-
-  GeneratedColumn<bool> get autoApplyCreditBalance => $composableBuilder(
-      column: $table.autoApplyCreditBalance, builder: (column) => column);
 
   GeneratedColumn<String> get language =>
       $composableBuilder(column: $table.language, builder: (column) => column);
 
-  GeneratedColumn<bool> get cloudEnabled => $composableBuilder(
-      column: $table.cloudEnabled, builder: (column) => column);
-
-  GeneratedColumn<bool> get expensesEnabled => $composableBuilder(
-      column: $table.expensesEnabled, builder: (column) => column);
-
   GeneratedColumn<String> get userName =>
       $composableBuilder(column: $table.userName, builder: (column) => column);
-
-  GeneratedColumn<bool> get kassaEnabled => $composableBuilder(
-      column: $table.kassaEnabled, builder: (column) => column);
-
-  GeneratedColumn<int> get openingCashTmt => $composableBuilder(
-      column: $table.openingCashTmt, builder: (column) => column);
 
   GeneratedColumn<DateTime> get lastBackupAt => $composableBuilder(
       column: $table.lastBackupAt, builder: (column) => column);
@@ -12584,68 +12133,36 @@ class $$AppSettingsTableTableManager extends RootTableManager<
           updateCompanionCallback: ({
             Value<int> id = const Value.absent(),
             Value<String> displayCurrency = const Value.absent(),
-            Value<String> defaultCurrency = const Value.absent(),
-            Value<double> defaultRate = const Value.absent(),
             Value<bool> pinEnabled = const Value.absent(),
-            Value<String?> pinHash = const Value.absent(),
-            Value<bool> autoApplyCreditBalance = const Value.absent(),
             Value<String> language = const Value.absent(),
-            Value<bool> cloudEnabled = const Value.absent(),
-            Value<bool> expensesEnabled = const Value.absent(),
             Value<String?> userName = const Value.absent(),
-            Value<bool> kassaEnabled = const Value.absent(),
-            Value<int> openingCashTmt = const Value.absent(),
             Value<DateTime?> lastBackupAt = const Value.absent(),
             Value<String?> lastBackupLocation = const Value.absent(),
           }) =>
               AppSettingsCompanion(
             id: id,
             displayCurrency: displayCurrency,
-            defaultCurrency: defaultCurrency,
-            defaultRate: defaultRate,
             pinEnabled: pinEnabled,
-            pinHash: pinHash,
-            autoApplyCreditBalance: autoApplyCreditBalance,
             language: language,
-            cloudEnabled: cloudEnabled,
-            expensesEnabled: expensesEnabled,
             userName: userName,
-            kassaEnabled: kassaEnabled,
-            openingCashTmt: openingCashTmt,
             lastBackupAt: lastBackupAt,
             lastBackupLocation: lastBackupLocation,
           ),
           createCompanionCallback: ({
             Value<int> id = const Value.absent(),
             Value<String> displayCurrency = const Value.absent(),
-            Value<String> defaultCurrency = const Value.absent(),
-            Value<double> defaultRate = const Value.absent(),
             Value<bool> pinEnabled = const Value.absent(),
-            Value<String?> pinHash = const Value.absent(),
-            Value<bool> autoApplyCreditBalance = const Value.absent(),
             Value<String> language = const Value.absent(),
-            Value<bool> cloudEnabled = const Value.absent(),
-            Value<bool> expensesEnabled = const Value.absent(),
             Value<String?> userName = const Value.absent(),
-            Value<bool> kassaEnabled = const Value.absent(),
-            Value<int> openingCashTmt = const Value.absent(),
             Value<DateTime?> lastBackupAt = const Value.absent(),
             Value<String?> lastBackupLocation = const Value.absent(),
           }) =>
               AppSettingsCompanion.insert(
             id: id,
             displayCurrency: displayCurrency,
-            defaultCurrency: defaultCurrency,
-            defaultRate: defaultRate,
             pinEnabled: pinEnabled,
-            pinHash: pinHash,
-            autoApplyCreditBalance: autoApplyCreditBalance,
             language: language,
-            cloudEnabled: cloudEnabled,
-            expensesEnabled: expensesEnabled,
             userName: userName,
-            kassaEnabled: kassaEnabled,
-            openingCashTmt: openingCashTmt,
             lastBackupAt: lastBackupAt,
             lastBackupLocation: lastBackupLocation,
           ),

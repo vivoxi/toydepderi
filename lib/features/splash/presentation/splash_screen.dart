@@ -156,7 +156,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                     const SizedBox(height: 6),
                     Text(
                       AppLocalizations.of(context)?.appTagline ??
-                          'Maliýe hasap depderiňiz',
+                          'Toý hasabyňyz — bir depderde',
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w500,

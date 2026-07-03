@@ -37,8 +37,8 @@ class ToyDepderiApp extends ConsumerWidget {
       theme: appTheme(),
       routerConfig: router,
       // Honour the user's system font-size preference, but cap it so very large
-      // scales (which traders' devices are often set to) can't shatter the
-      // fixed-height tiles/pills. 1.3x is comfortably larger while staying safe.
+      // scales can't shatter the fixed-height tiles/pills. 1.3x is comfortably
+      // larger while staying safe.
       builder: (context, child) => MediaQuery.withClampedTextScaling(
         maxScaleFactor: 1.3,
         child: child!,

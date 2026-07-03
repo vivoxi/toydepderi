@@ -61,7 +61,11 @@ class BackupService {
   final Future<String> Function() _loadAppVersion;
   final Future<Directory> Function() _loadTemporaryDirectory;
 
-  static const kBackupSchemaVersion = 2;
+  // v3: dropped the hasap-depderi settings fields (default_currency,
+  // default_rate, auto_apply_credit_balance, cloud_enabled, expenses_enabled,
+  // kassa_enabled, opening_cash_tmt). v2 backups still import — the removed
+  // keys are simply ignored.
+  static const kBackupSchemaVersion = 3;
 
   BackupService(
     this._db, {
@@ -451,16 +455,9 @@ class BackupService {
   Map<String, dynamic> _settingsMap(AppSettingsRow r) => {
         'id': r.id,
         'display_currency': r.displayCurrency,
-        'default_currency': r.defaultCurrency,
-        'default_rate': r.defaultRate,
         'pin_enabled': r.pinEnabled,
-        'auto_apply_credit_balance': r.autoApplyCreditBalance,
         'language': r.language,
-        'cloud_enabled': r.cloudEnabled,
-        'expenses_enabled': r.expensesEnabled,
         'user_name': r.userName,
-        'kassa_enabled': r.kassaEnabled,
-        'opening_cash_tmt': r.openingCashTmt,
         'last_backup_at': _iso(r.lastBackupAt),
         'last_backup_location': r.lastBackupLocation,
       };
@@ -623,17 +620,9 @@ class BackupService {
       AppSettingsCompanion(
         id: Value(m['id'] as int? ?? 1),
         displayCurrency: Value((m['display_currency'] as String?) ?? 'TMT'),
-        defaultCurrency: Value((m['default_currency'] as String?) ?? 'TMT'),
-        defaultRate: Value((m['default_rate'] as num?)?.toDouble() ?? 20.0),
         pinEnabled: Value((m['pin_enabled'] as bool?) ?? false),
-        autoApplyCreditBalance:
-            Value((m['auto_apply_credit_balance'] as bool?) ?? false),
         language: Value((m['language'] as String?) ?? 'tk'),
-        cloudEnabled: Value((m['cloud_enabled'] as bool?) ?? false),
-        expensesEnabled: Value((m['expenses_enabled'] as bool?) ?? true),
         userName: Value(m['user_name'] as String?),
-        kassaEnabled: Value((m['kassa_enabled'] as bool?) ?? true),
-        openingCashTmt: Value((m['opening_cash_tmt'] as num?)?.toInt() ?? 0),
         lastBackupAt: Value(_parseDate(m['last_backup_at'])),
         lastBackupLocation: Value(m['last_backup_location'] as String?),
       );
